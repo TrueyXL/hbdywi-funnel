@@ -2,17 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How Bad Do You Want It? · Imani Green</title>
 <meta name="description" content="How Bad Do You Want It? Volume One: The Work Starts Here. A 24-day journey to start making moves. Join a free 45-minute Activation, go deeper in a guided cohort, or gather your own Accountability Circle with Imani Green.">
 <meta property="og:title" content="How Bad Do You Want It? · Imani Green">
-<meta property="og:description" content="Volume One: The Work Starts Here. A 24-day journey to start making moves. Four ways to begin.">
+<meta property="og:description" content="Volume One: The Work Starts Here. A 24-day journey to start making moves.">
 <meta property="og:image" content="img/og.jpg">
-<meta name="theme-color" content="#66061e">
+<meta name="theme-color" content="#fbf6f0">
+<script>try { if (!localStorage.getItem('hb_gate') || /[?&]gate=1/.test(location.search)) document.documentElement.classList.add('gated'); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2366061e'/%3E%3Cpath d='M7 21c6-4 12-5 18-4' stroke='%23f4b618' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ctext x='16' y='17' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-style='italic' font-size='12' fill='%23f4b618'%3EIT%3F%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235a0a22'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='17' fill='%23e8c27a'%3EIG%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -20,58 +21,94 @@
   <div class="wrap">
     <a class="brand" href="./"><span class="brand-name">Imani Green</span><span class="brand-sub" data-bind="brand">How Bad Do You Want It?</span></a>
     <nav aria-label="Sections">
-      <a href="#activation">Free Activation</a><a href="#book">The Book</a><a href="#cohort">Guided Cohort</a><a href="#groups">Start a Circle</a><a href="#excerpt">First Chapter</a>
+      <a href="#paths">Begin</a><a href="#activation">Activation</a><a href="#book">The Book</a><a href="#cohort">Cohort</a><a href="#groups">Circles</a><a href="#excerpt">Read</a>
     </nav>
-    <a class="btn sm gold" href="#book" data-cta="header_book">Get the Book</a>
+    <a class="btn sm" href="#book" data-cta="header_book">Get the book</a>
   </div>
+  <span class="progress" aria-hidden="true"></span>
 </header>
 
 <main id="main">
-  <div id="welcome-back" class="hidden" role="status">
-    <div class="wrap" style="padding-top:16px">
-      <div class="unlock"><span aria-hidden="true">🔥</span><span>Welcome back! Got your copy? Here's your next step: <a href="#cohort">join a guided cohort</a> or <a href="start-group">start your own Accountability Circle</a>.</span></div>
-    </div>
-  </div>
-
-  <!-- HERO: the book cover, on the web -->
-  <section class="hero">
+  <!-- HERO -->
+  <section class="hero" id="top">
     <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow on-dark" data-bind="author_line">Imani Green · Volume One</span>
-        <h1 class="cover-title"><span>How Bad</span> <span>Do You</span> <span class="want">Want <b>It?</b></span></h1>
-        <p class="hero-tag"><em>you were never meant to walk it alone.</em></p>
-        <p class="vol-line"><span>Volume One</span><b>The Work Starts Here</b></p>
-        <p class="brush">A 24-Day Journey to Start Making Moves</p>
-        <p class="lede on-dark" data-bind="promise">Your dream isn’t dead; it’s waiting on you to become capable of carrying it. Take the guided 24-day journey through the book or alongside a cohort, and turn faith into finished work.</p>
-        <div class="actions">
-          <a class="btn gold" href="#activation" data-cta="hero_activation">Join the free Activation</a>
-          <a class="btn ghost on-dark" href="#" data-amazon="paperback" data-src="hero">Buy Volume One</a>
+      <div>
+        <span class="hello fade hidden" id="hello" style="--i:0"><i aria-hidden="true"></i><span></span></span>
+        <span class="eyebrow fade" style="--i:0" data-bind="author_line">Imani Green · Volume One</span>
+        <h1><span class="line"><span style="--i:0">How bad do</span></span><span class="line"><span style="--i:1">you <em>want it?</em></span></span></h1>
+        <p class="tag fade" style="--i:1">You were never meant to walk it alone.</p>
+        <p class="lede fade" style="--i:2" data-bind="promise">Your dream isn’t dead; it’s waiting on you to become capable of carrying it. Take the guided 24-day journey through the book or alongside a cohort, and turn faith into finished work.</p>
+        <div class="actions fade" style="--i:3">
+          <a class="btn bloom" href="#activation" data-cta="hero_activation">Join the free Activation <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="#" data-amazon="paperback" data-src="hero">Buy Volume One</a>
         </div>
-        <p class="small on-dark-muted" style="margin-top:14px">45 minutes · live on Zoom · twice a month</p>
+        <div class="meta fade" style="--i:4"><span>45 minutes</span><span>Live on Zoom</span><span>Twice a month</span></div>
       </div>
-      <div class="cover reveal" id="cover"><img src="img/cover-v1.jpg" width="800" height="1214" alt="How Bad Do You Want It? Volume One: The Work Starts Here, by Imani Green. Book cover."></div>
+      <div class="book3d fade" style="--i:2">
+        <div class="halo" aria-hidden="true"></div>
+        <div class="cover" id="cover"><img src="img/cover-v1.jpg" width="800" height="1214" alt="How Bad Do You Want It? Volume One: The Work Starts Here, by Imani Green. Book cover." fetchpriority="high"></div>
+      </div>
     </div>
-    <svg class="swoosh" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V52C320 8 760 -6 1440 46V90Z" fill="var(--paper)"/><path d="M0 52C320 8 760 -6 1440 46" fill="none" stroke="var(--gold)" stroke-width="3"/></svg>
+    <a class="scroll-cue" href="#you-or-statement" aria-label="Scroll down"><i></i>Scroll</a>
   </section>
 
-  <!-- FOUR PATHWAYS -->
-  <section class="block next-step" aria-labelledby="paths-h">
+  <!-- PERSONAL: shown after the welcome questions -->
+  <section class="you hidden" id="you" aria-labelledby="you-h">
     <div class="wrap">
-      <h2 id="paths-h" class="script-title"><span>Choose Your Next Step</span></h2>
-      <p class="center next-sub">You have what it takes. Let’s get you moving!</p>
-      <div class="paths">
-        <a class="path reveal" href="#activation" data-cta="path_activation"><span class="tag">Free</span>
+      <div class="you-card reveal">
+        <div>
+          <span class="eyebrow">Your starting point</span>
+          <h2 id="you-h" class="sr">Your starting point</h2>
+          <p class="it" id="you-it"></p>
+          <div class="you-stats" id="you-stats"></div>
+          <div class="fire" id="you-fire" aria-hidden="true"></div>
+          <p class="small muted" style="margin:12px 0 0" id="you-fire-text"></p>
+        </div>
+        <div class="you-next">
+          <span class="eyebrow" style="margin-bottom:10px">Your next step</span>
+          <h3 id="you-rec-title"></h3>
+          <p class="muted" id="you-rec-why" style="margin-bottom:18px"></p>
+          <a class="btn bloom" id="you-rec-cta" href="#activation"></a>
+          <p class="small" style="margin:14px 0 0"><a href="?gate=1" class="link" id="retake">Answer again</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="block statement" id="you-or-statement" aria-label="From the book">
+    <div class="wrap">
+      <blockquote class="reveal">“If bringing your vision to life were easy, it would probably <em>already be done.</em>”</blockquote>
+      <cite class="reveal" style="--i:1">From the Introduction · Volume One</cite>
+      <div class="facts" data-stagger>
+        <div><b>24</b><span>days, one hour a day, with God, destiny and purpose</span></div>
+        <div><b>3</b><span>parts each day: teaching, reflection and practical action</span></div>
+        <div><b>1</b><span>“it”: the vision you finally commit to</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PATHWAYS -->
+  <section class="block" id="paths" aria-labelledby="paths-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Four ways to begin</span>
+        <h2 id="paths-h">Choose your <em>next step</em></h2>
+        <p class="lede">You have what it takes. Let’s get you moving.</p>
+      </div>
+      <div class="paths" data-stagger>
+        <a class="path" href="#activation" data-cta="path_activation" data-path="activation"><span class="tag">Free</span><span class="recb">Recommended for you</span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></span>
-          <h3>Free 45-Minute Activation</h3><p>Pick a live date, register in seconds and get your Zoom access and reminders.</p><span class="go">Reserve your free seat →</span></a>
-        <a class="path reveal" href="#book" data-cta="path_book">
+          <h3>Free 45-Minute Activation</h3><p>Pick a live date, register in seconds and get your Zoom access and reminders.</p><span class="go">Reserve your free seat</span></a>
+        <a class="path" href="#book" data-cta="path_book" data-path="book"><span class="recb">Recommended for you</span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5Z"/><path d="M12 6.5v13"/></svg></span>
-          <h3>Buy Volume One</h3><p>Purchase the book on Amazon in paperback or hardcover.</p><span class="go">Get the book →</span></a>
-        <a class="path reveal" href="#cohort" data-cta="path_cohort"><span class="tag" data-bind="price_tag">$72</span>
+          <h3>Buy Volume One</h3><p>Purchase the book on Amazon in paperback or hardcover.</p><span class="go">Get the book</span></a>
+        <a class="path" href="#cohort" data-cta="path_cohort" data-path="cohort"><span class="tag" data-bind="price_tag">$72</span><span class="recb">Recommended for you</span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M6.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5M1.5 18c.3-2 1.6-3.4 3.5-3.6M22.5 18c-.3-2-1.6-3.4-3.5-3.6"/></svg></span>
-          <h3>Join the Guided Cohort</h3><p>Go through the book live with Imani and a community of readers. The book is purchased separately.</p><span class="go">Register for the cohort →</span></a>
-        <a class="path reveal" href="#groups" data-cta="path_group">
+          <h3>Join the Guided Cohort</h3><p>Go through the book live with Imani and a community of readers. The book is purchased separately.</p><span class="go">Register for the cohort</span></a>
+        <a class="path" href="#groups" data-cta="path_group" data-path="circle"><span class="recb">Recommended for you</span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 2.4"/><circle cx="12" cy="4" r="1.8"/><circle cx="19.4" cy="15.5" r="1.8"/><circle cx="4.6" cy="15.5" r="1.8"/><path d="M12 10v4M10 12h4"/></svg></span>
-          <h3>Start an Accountability Circle</h3><p>Invite your people. When <span data-bind="threshold">5</span> join, you unlock a free virtual author visit.</p><span class="go">Start a circle →</span></a>
+          <h3>Start an Accountability Circle</h3><p>Invite your people. When <span data-bind="threshold">5</span> join, you unlock a free virtual author visit.</p><span class="go">Start a circle</span></a>
       </div>
     </div>
   </section>
@@ -81,17 +118,17 @@
     <div class="wrap split">
       <div class="reveal">
         <span class="eyebrow">Pathway 01 · Free</span>
-        <h2 id="act-h">The 45-Minute Activation</h2>
+        <h2 id="act-h">The 45-Minute <em>Activation</em></h2>
         <p class="lede">A live, guided session to help you begin with clarity. Offered twice a month, so choose the date that fits your schedule.</p>
-        <ol class="steps" style="margin-top:28px">
+        <ol class="steps" style="margin-top:32px">
           <li><div><b>Choose a date</b><span class="muted">Times are shown in your time zone.</span></div></li>
           <li><div><b>Get your access right away</b><span class="muted">Zoom link + calendar invite by email.</span></div></li>
           <li><div><b>We'll remind you</b><span class="muted">48 hours, 24 hours and 1 hour before.</span></div></li>
         </ol>
       </div>
-      <form class="card reveal" id="act-form" novalidate>
+      <form class="card reveal" style="--i:1" id="act-form" novalidate>
         <fieldset>
-          <legend>1. Pick a session <span class="muted small" id="act-tz"></span></legend>
+          <legend>Pick a session <span class="muted small" id="act-tz"></span></legend>
           <div class="chips" id="act-dates"><p class="muted">Loading dates…</p></div>
         </fieldset>
         <div class="row two">
@@ -109,18 +146,18 @@
 
   <!-- BOOK -->
   <section class="block" id="book" aria-labelledby="book-h">
-    <div class="wrap split book-split">
-      <div class="cover reveal small-cover"><img src="img/cover-v1.jpg" width="800" height="1214" alt="" loading="lazy"></div>
-      <div class="reveal">
+    <div class="wrap split">
+      <div class="book3d book-sticky reveal"><div class="halo" aria-hidden="true"></div><div class="cover small-cover"><img src="img/cover-v1.jpg" width="800" height="1214" alt="" loading="lazy"></div></div>
+      <div class="reveal" style="--i:1">
         <span class="eyebrow">Pathway 02 · The book</span>
         <h2 id="book-h"><span data-bind="title">How Bad Do You Want It?</span> <span class="vol">Volume One: The Work Starts Here</span></h2>
         <p class="lede">This is your starting point. <b>The Work Starts Here</b> is a 24-day journey designed to help you move beyond good intentions, confront what’s keeping you stuck, and take the first real steps toward the vision God has placed in you.</p>
         <p class="muted">Through teaching, reflection, and practical action, you’ll gain the clarity, discipline, and momentum needed to stop waiting and start making moves.</p>
-        <div class="actions" id="buy-buttons" style="display:flex;flex-wrap:wrap;gap:12px;margin:22px 0">
-          <a class="btn gold" href="#" data-amazon="paperback" data-src="book">Paperback on Amazon</a>
+        <div class="actions" id="buy-buttons">
+          <a class="btn bloom" href="#" data-amazon="paperback" data-src="book">Paperback on Amazon</a>
           <a class="btn ghost" href="#" data-amazon="hardcover" data-src="book">Hardcover</a>
         </div>
-        <p class="small muted">Opens Amazon in a new tab. Want a preview first? <a href="#excerpt">Read the first pages</a>. Already have the book? <a href="#cohort">Join a cohort</a> or <a href="start-group">start an Accountability Circle</a>.</p>
+        <p class="small muted">Opens Amazon in a new tab. Want a preview first? <a href="#excerpt">Read the first pages</a>.</p>
       </div>
     </div>
   </section>
@@ -130,7 +167,7 @@
     <div class="wrap split">
       <div class="reveal">
         <span class="eyebrow">Pathway 03</span>
-        <h2 id="co-h">The Guided Cohort</h2>
+        <h2 id="co-h">The Guided <em>Cohort</em></h2>
         <p class="lede">Walk through Volume One together, live with Imani and up to <span data-bind="cohort_cap">25</span> readers. We meet Mondays at 6 PM Pacific for two hours.</p>
         <p class="price" data-bind="price">$72</p>
         <ul class="checks">
@@ -143,9 +180,9 @@
           <li>Secure checkout with Stripe</li>
         </ul>
       </div>
-      <div class="card reveal">
+      <div class="card reveal" style="--i:1">
         <form id="co-form" novalidate>
-          <fieldset><legend>1. Choose a cohort</legend><div class="cohorts" id="co-list"><p class="muted">Loading cohorts…</p></div></fieldset>
+          <fieldset><legend>Choose a cohort</legend><div class="cohorts" id="co-list"><p class="muted">Loading cohorts…</p></div></fieldset>
           <div class="row two">
             <div class="field"><label for="c-first">First name</label><input id="c-first" name="first_name" type="text" autocomplete="given-name" required></div>
             <div class="field"><label for="c-last">Last name</label><input id="c-last" name="last_name" type="text" autocomplete="family-name"></div>
@@ -177,11 +214,11 @@
     <div class="wrap split">
       <div class="reveal">
         <span class="eyebrow">Pathway 04</span>
-        <h2 id="gr-h">Start your own Accountability Circle</h2>
+        <h2 id="gr-h">Start your own <em>Accountability Circle</em></h2>
         <p class="lede">Book club, church small group, friends, coworkers: any size works. Gather <b><span data-bind="threshold">5</span> people</b> through your invite link and your circle unlocks a <b>free 30-minute virtual visit</b> with the author.</p>
-        <a class="btn bloom" href="start-group" data-cta="group_start" style="margin-top:10px">Register as a circle leader</a>
+        <a class="btn bloom" href="start-group" data-cta="group_start" style="margin-top:12px">Register as a circle leader <span class="arr" aria-hidden="true">→</span></a>
       </div>
-      <div class="card reveal">
+      <div class="card reveal" style="--i:1">
         <ol class="steps">
           <li><div><b>Register your circle</b><span class="muted">Name, dates, when you meet and what you want to achieve. Change it anytime.</span></div></li>
           <li><div><b>Share one invite link</b><span class="muted">Members sign up in under a minute on their phone.</span></div></li>
@@ -194,22 +231,26 @@
     </div>
   </section>
 
-  <!-- SEASON BAND -->
+  <!-- BAND -->
   <section class="band" aria-labelledby="band-h" style="--band-img:url('../img/start-line.jpg')">
+    <div class="band-bg" data-parallax="0.18" aria-hidden="true"></div>
     <div class="wrap band-inner reveal">
-      <h2 id="band-h">Don’t Wait Until January to Prepare for January.</h2>
+      <h2 id="band-h">Don’t wait until January to prepare for January.</h2>
       <p><i>How Bad Do You Want It?</i> will help you move from good intentions to intentional action through Scripture, reflection, and practical steps.</p>
-      <a class="btn gold" href="#activation" data-cta="band_activation">Start with the free Activation</a>
+      <a class="btn gold" href="#activation" data-cta="band_activation">Start with the free Activation <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </section>
 
   <!-- EXCERPT -->
   <section class="block" id="excerpt" aria-labelledby="ex-h">
     <div class="wrap narrow">
-      <span class="eyebrow">Read the first pages</span>
-      <h2 id="ex-h" data-bind="excerpt_title">A taste of Volume One</h2>
-      <div class="excerpt reveal" id="excerpt-body" tabindex="0" aria-label="Book excerpt">
-        <h3 class="ex-h">Introduction</h3>
+      <div class="sec-head reveal" style="margin-bottom:36px">
+        <span class="eyebrow">Read the first pages</span>
+        <h2 id="ex-h" data-bind="excerpt_title">A taste of Volume One</h2>
+      </div>
+      <div class="excerpt-wrap reveal" style="--i:1">
+        <div class="excerpt" id="excerpt-body" tabindex="0" aria-label="Book excerpt">
+          <h3 class="ex-h">Introduction</h3>
         <p class="ex-lead">How bad do you want it? Can you commit twenty-four days to it?</p>
         <p>Out of an entire year, you're about to invest twenty-four days in whatever your “it” is. Whether you're desperate to bring life to a “Nothing but God” dream, take a leap of faith, or finally conquer the big “P” word—procrastination—twenty-four days is a small investment in something that could change the course of your life.</p>
         <p>It's easy to get distracted. Life gets busy, responsibilities compete for our attention, and before we know it, we're spending less time in prayer, less time in God's Word, and putting off the very things we once felt so passionate about. Sometimes we become so focused on the challenges surrounding our vision that we lose sight of the One who gave it to us.</p>
@@ -233,9 +274,10 @@
         <p>You may not know every step it will take to accomplish your goal. In fact, I can almost guarantee there will be some surprises along the way. But you can begin by asking yourself some important questions. What am I committing to? What will I need to change? What habits have prevented me from finishing in the past? What am I willing to sacrifice, and what responsibilities must I continue to honor while pursuing this goal?</p>
         <p>These questions aren't intended to discourage you. They're designed to help you begin with wisdom.</p>
         <p class="ex-more"><i>Day One continues with Understanding Spiritual Warfare, the action assignment and your first prayer request.</i></p>
+        </div>
       </div>
-      <div class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px">
-        <a class="btn" id="excerpt-pdf" href="files/hbdywi-v1-day-one.pdf" target="_blank" rel="noopener" data-cta="excerpt_pdf">Read the full Day One (PDF)</a>
+      <div class="actions reveal" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;justify-content:center;--i:2">
+        <a class="btn" id="excerpt-pdf" href="files/hbdywi-v1-day-one.pdf" target="_blank" rel="noopener" data-cta="excerpt_pdf">Read all of Day One (PDF)</a>
         <a class="btn ghost" href="#" data-amazon="paperback" data-src="excerpt">Keep reading: get the book</a>
       </div>
     </div>
@@ -244,14 +286,15 @@
   <!-- AUTHOR -->
   <section class="block alt" id="author" aria-labelledby="au-h">
     <div class="wrap author-grid">
-      <figure class="author-photo reveal" id="author-photo"><img src="img/imani-green.jpg" width="900" height="1350" alt="Imani Green, author" loading="lazy"></figure>
-      <div class="reveal">
+      <figure class="author-photo reveal" id="author-photo"><img src="img/imani-green.jpg" width="900" height="1350" alt="Imani Green, author" loading="lazy" data-parallax="0.06"></figure>
+      <div class="reveal" style="--i:1">
         <span class="eyebrow">About the author</span>
         <h2 id="au-h" data-bind="author">Imani Green</h2>
         <div class="lede" id="author-bio">
           <p>Imani Green is a creative leader, teacher, and mentor with a passion for helping people move from potential to purpose.</p>
           <p>Known for her honest, practical, and faith-centered approach, she creates spaces and resources that challenge people to think deeper, heal, grow, and take action. Through ministry, the arts, and personal development, Imani equips individuals, leaders, and young people to live with intention, clarity, and impact.</p>
         </div>
+        <p class="signature" aria-hidden="true">Imani</p>
       </div>
     </div>
   </section>
@@ -259,20 +302,19 @@
   <!-- TESTIMONIALS -->
   <section class="block hidden" id="testimonials-wrap" aria-labelledby="ts-h">
     <div class="wrap">
-      <span class="eyebrow">From readers</span>
-      <h2 id="ts-h">What readers are saying</h2>
+      <div class="sec-head reveal"><span class="eyebrow">From readers</span><h2 id="ts-h">What readers are <em>saying</em></h2></div>
       <div id="testimonials" class="quotes"></div>
     </div>
   </section>
 
   <!-- CLOSING -->
   <section class="closing" aria-labelledby="close-h">
-    <div class="wrap center reveal">
-      <h2 id="close-h" class="script">Let’s Do This Together!</h2>
-      <p>Get started today and make your next season count.</p>
-      <div class="actions" style="justify-content:center">
-        <a class="btn gold" href="#activation" data-cta="close_activation">Reserve your free seat</a>
-        <a class="btn ghost on-dark" href="#book" data-cta="close_book">Get the book</a>
+    <div class="wrap reveal">
+      <h2 id="close-h" class="script">Let’s do this together</h2>
+      <p id="close-line">Get started today and make your next season count.</p>
+      <div class="actions">
+        <a class="btn bloom" href="#activation" data-cta="close_activation">Reserve your free seat</a>
+        <a class="btn ghost" href="#book" data-cta="close_book">Get the book</a>
       </div>
     </div>
   </section>
@@ -281,7 +323,7 @@
 <footer class="foot">
   <div class="wrap">
     <span>© <span id="yr"></span> <span data-bind="author">Imani Green</span> · <span data-bind="brand">How Bad Do You Want It?</span></span>
-    <span><a href="privacy">Privacy</a> · <a href="start-group">Start a circle</a></span>
+    <span><a href="privacy">Privacy</a> · <a href="start-group">Start a circle</a> · <a href="?gate=1">Retake the welcome</a></span>
   </div>
 </footer>
 
