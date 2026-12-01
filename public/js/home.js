@@ -1,6 +1,6 @@
 import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, money, esc, formData, busy, say, store, header, applyTheme, BLOOM_SVG } from './common.js';
 import { api, track, amazonHref, demoBar, DEMO } from './api.js';
-import { startAmbient } from './ambient.js';
+import { startAmbient, startEmbers } from './ambient.js';
 import { runGate, recommend, firePhrase, WAITING, BLOCKERS } from './gate.js';
 import { initMotion, playHero } from './motion.js';
 
@@ -158,6 +158,7 @@ load();
 
 // ---------------- welcome gate, living background, personalisation ----------------
 startAmbient();
+startEmbers(document.querySelector('.hero .embers'));
 initMotion();
 
 function personalize(g) {

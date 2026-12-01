@@ -318,3 +318,6 @@ footer.foot a { color: #f6d27a; }
 
 h2 { color: var(--forest); }
 .author-photo { aspect-ratio: 2 / 3; border: 4px solid var(--card); outline: 2px solid var(--gold); outline-offset: 6px; }
+
+.vsw a { padding: 2px 10px; border-radius: 999px; text-decoration: none; color: #f3d892; }
+.vsw a.cur { background: #f3d892; color: #2a0a12 !important; font-weight: 600; }

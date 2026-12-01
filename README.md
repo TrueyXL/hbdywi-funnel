@@ -196,8 +196,12 @@ npm test && git subtree push --prefix public origin gh-pages
 
 ## v4: "grace" redesign + welcome gate (2026-12-01)
 
-- **`public/classic/`** is a frozen copy of the v3 design (always demo data, `noindex`), linked from the demo bar ("Compare: previous design") so the client can compare. Delete the folder once a design is chosen.
+- **`public/classic/`** (v3) and **`public/grace/`** (v4) are frozen copies of the v3 design (always demo data, `noindex`), linked from the demo bar ("Compare: previous design") so the client can compare. Delete the folder once a design is chosen.
 - **Look:** ivory/blush/wine/champagne-gold (still the book palette), Cormorant Garamond + Great Vibes + system/Inter sans, frosted header, pill buttons, bento pathway cards, arch-framed author photo.
 - **Living background:** `js/ambient.js` paints slow drifting light + rising golden motes on a fixed canvas (theme-aware, follows the pointer gently, pauses in hidden tabs, still frame for reduced motion).
 - **Motion:** `js/motion.js` — hero line-by-line rise, 3D cover that follows the pointer, parallax band/photo, staggered blur-to-sharp reveals, reading progress line, active nav link.
 - **Welcome gate:** `js/gate.js` — name + 4 questions (what's your "it", how long waiting, what gets in the way, 1–10 how bad), night sky that brightens with each answer, sunrise reveal. Stored in `localStorage.hb_gate` so returning visitors skip it; `?gate=1` replays it. Answers personalise the page (greeting, "Your starting point" card, recommended pathway, prefilled first names). Only the multiple-choice answers are sent to analytics (`gate_complete` event).
+
+## v5: hybrid (2026-12-01) — current root
+
+v4's structure, motion and welcome gate with v3's book-cover colours: burgundy glass header with a gold rule, dark cover-sky hero with the cover-style title (Barlow Condensed), gold brush band and rising embers (`startEmbers` in `js/ambient.js`), script "Choose Your Next Step", gold CTAs, burgundy closing + footer. The hybrid layer is the last block of `css/site.css`. Demo bar has a 3-way switcher: Hybrid (root) · Grace (`/grace/`) · Classic (`/classic/`).

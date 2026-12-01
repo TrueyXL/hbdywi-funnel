@@ -34,7 +34,7 @@ export function demoBar() {
   const bar = document.createElement('div');
   bar.className = 'demo-bar';
   const cur = store.get('hb_demo_theme') || 'brand';
-  bar.innerHTML = '<b>Previous design (classic)</b> · <a href="../" style="background:#2a0a0f;color:#fff;padding:3px 10px;border-radius:999px;text-decoration:none">See the new design →</a> · '
+  bar.innerHTML = '<span class="vsw" style="display:inline-flex;gap:6px;align-items:center">Design: <a href=".././" class="">Hybrid (new)</a> <a href="../grace/" class="">Grace</a> <a href="../classic/" class="cur">Classic</a></span> · '
     + '<label>Season look <select id="demo-season">' + Object.entries(THEMES).map(([k, t]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${t.label}</option>`).join('') + '</select></label> · '
     + '<a href="https://trueyxl.github.io/hbdywi-feedback/" target="_blank" rel="noopener">Give feedback</a> · <a href="#" id="demo-reset">Reset demo</a>';
   document.body.prepend(bar);
