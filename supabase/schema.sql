@@ -515,7 +515,7 @@ end $$;
 
 -- ---------- seed defaults (placeholders until the questionnaire returns) ----------
 insert into books (slug, volume, title, subtitle, promise, amazon, is_current) values
-  ('volume-one', 1, 'How Bad Do You Want It?', 'Volume One', '{{ONE_LINE_PROMISE}}',
+  ('volume-one', 1, 'How Bad Do You Want It?', 'Volume One: The Work Starts Here', '{{ONE_LINE_PROMISE}}',
    '{"paperback":"{{AMAZON_PAPERBACK_URL}}","hardcover":"{{AMAZON_HARDCOVER_URL}}"}', true)
 on conflict (slug) do nothing;
 

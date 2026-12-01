@@ -350,15 +350,15 @@ function inline(s) {
   return s
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*])\*(?!\s)(.+?)\*/g, '$1<em>$2</em>')
-    .replace(/\[([^\]]+)\]\((https?:[^)\s]+|mailto:[^)\s]+)\)/g, '<a href="$2" style="color:#7a4b5b">$1</a>')
-    .replace(/(^|[\s>])(https?:\/\/[^\s<]+)/g, '$1<a href="$2" style="color:#7a4b5b;word-break:break-all">$2</a>');
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+|mailto:[^)\s]+)\)/g, '<a href="$2" style="color:#b2050a">$1</a>')
+    .replace(/(^|[\s>])(https?:\/\/[^\s<]+)/g, '$1<a href="$2" style="color:#b2050a;word-break:break-all">$2</a>');
 }
 
 export function toHtml(body) {
   return body.split(/\n{2,}/).map((block) => {
     const lines = block.split('\n').map((line) => {
       const b = line.match(/^\[\[(.+?)\|(.+?)\]\]$/);
-      if (b) return `<a href="${b[2]}" style="display:inline-block;background:#2f3a2f;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600;margin:6px 0">${b[1]}</a>`;
+      if (b) return `<a href="${b[2]}" style="display:inline-block;background:#66061e;color:#fff7ec;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600;margin:6px 0;border-bottom:3px solid #f4b618">${b[1]}</a>`;
       return inline(line);
     });
     return `<p style="margin:0 0 16px">${lines.join('<br>')}</p>`;
@@ -374,13 +374,13 @@ export function toText(body) {
 }
 
 export function layout(innerHtml, { brand, footer }) {
-  return `<!doctype html><html><body style="margin:0;background:#f6f1ea;font-family:Georgia,'Times New Roman',serif;color:#2b2622">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f1ea;padding:24px 12px"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fffdf9;border-radius:14px;padding:32px 28px;font-size:17px;line-height:1.55">
-<tr><td style="font-family:Georgia,serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#7a4b5b;padding-bottom:18px">${escHtml(brand)}</td></tr>
-<tr><td style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif">${innerHtml}</td></tr>
+  return `<!doctype html><html><body style="margin:0;background:#fcf4e8;font-family:Georgia,'Times New Roman',serif;color:#2b0b10">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fcf4e8;padding:24px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fffcf6;border-radius:14px;padding:0 0 32px;font-size:17px;line-height:1.55;overflow:hidden;border:1px solid #ecdcc4">
+<tr><td style="background:#66061e;border-bottom:3px solid #f4b618;padding:18px 28px;font-family:Georgia,serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#f6d27a">${escHtml(brand)}</td></tr>
+<tr><td style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;padding:26px 28px 0">${innerHtml}</td></tr>
 </table>
-<p style="max-width:560px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:12px;color:#8a8077;line-height:1.5;margin:16px auto 0">${footer}</p>
+<p style="max-width:560px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:12px;color:#8a6a62;line-height:1.5;margin:16px auto 0">${footer}</p>
 </td></tr></table></body></html>`;
 }
 
@@ -392,7 +392,7 @@ export function render(key, vars, override, { brand, unsubscribeUrl, kind }) {
   const filled = fill(t.body, vars, true).replace(/\n{3,}/g, '\n\n').trim();
   const footer = kind === 'transactional'
     ? `You're receiving this because you signed up on ${escHtml(vars.site_host || '')}. Replies go straight to our team.`
-    : `You're receiving this because you registered with us. <a href="${unsubscribeUrl}" style="color:#8a8077">Unsubscribe from follow-ups</a>.`;
+    : `You're receiving this because you registered with us. <a href="${unsubscribeUrl}" style="color:#8a6a62">Unsubscribe from follow-ups</a>.`;
   return {
     subject,
     html: layout(toHtml(filled), { brand, footer }),

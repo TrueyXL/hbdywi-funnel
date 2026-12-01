@@ -185,3 +185,11 @@ npm test && git subtree push --prefix public origin gh-pages
 - **Google Calendar availability:** weekly hours are the outer window; anything Imani blocks in Google Calendar removes slots (`functions/_lib/gcal.js`, free/busy only). Setup steps are at the top of that file: secrets `GOOGLE_SA_EMAIL`, `GOOGLE_SA_KEY`, then Admin → Author visits → Google Calendar ID. If Google can't be reached, no slots are offered (never double-book).
 - **Seasonal look:** Admin → Settings → Look & season (Brand / Winter / Spring / Summer / Autumn, or custom brand colours). The demo bar has a "Season look" picker.
 - **New homepage sections:** first-chapter excerpt (+ optional PDF), author photo + bio, reader testimonials, all edited in Admin.
+
+## v3: book-cover look + Imani's content (2026-12-01)
+
+- **Theme** follows the Volume One cover and the brand page of the digital-companion brief: burgundy `#66061e`, cover red `#b2050a`, gold `#f4b618`, cream `#fcf4e8`. Seasonal presets (Winter / Spring / Summer / Autumn) stay in the same family. Emails use the same palette.
+- **Fonts:** Barlow Condensed (cover-style title), Playfair Display (headings), Great Vibes (script accents, as in her sample landing page), DM Sans (body).
+- **Content from `~/Downloads/imani`:** front cover cropped from the hardcover wrap (`img/cover-v1.jpg`), runners band (`img/start-line.jpg`), author photo (`img/imani-green.jpg`), back-cover blurb + "About the author" bio, excerpt = Introduction + opening of Day One, and `files/hbdywi-v1-day-one.pdf` (title, copyright, intro, how to use, full Day One: 21 pages).
+- The homepage HTML holds these as defaults; Admin → Settings (excerpt, bio, photo URL) overrides them when filled in.
+- The digital-companion PDF is a separate developer brief for a 24-day workbook app (MY IT, MOVE Log, Victory Record). Not built here.
