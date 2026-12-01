@@ -116,3 +116,43 @@ export function startStars(canvas, getProgress) {
   if (reduce) loop(0), cancelAnimationFrame(raf); else raf = requestAnimationFrame(loop);
   return () => cancelAnimationFrame(raf);
 }
+
+// Embers for the dark hero: warm sparks drifting up through the cover sky,
+// leaning away from the pointer, plus one slow sunrise glow that breathes.
+export function startEmbers(canvas) {
+  if (!canvas) return () => {};
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, raf = 0, visible = true;
+  const pointer = { x: .5, y: .5, tx: .5, ty: .5 };
+  const make = (any) => ({ x: Math.random(), y: any ? Math.random() : 1.05, r: .6 + Math.random() * 2.2, v: .0004 + Math.random() * .0011,
+    sway: Math.random() * 6.28, hue: Math.random() < .7 ? [255, 196, 80] : [255, 140, 70], a: .35 + Math.random() * .5 });
+  const sparks = Array.from({ length: 70 }, () => make(true));
+  function resize() { const d = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+  function frame(t) {
+    pointer.x += (pointer.tx - pointer.x) * .03; pointer.y += (pointer.ty - pointer.y) * .03;
+    ctx.clearRect(0, 0, W, H);
+    const gx = W * (.7 + (pointer.x - .5) * .06), gy = H * 1.02, gr = Math.max(W, H) * (.55 + Math.sin(t / 3000) * .04);
+    const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
+    g.addColorStop(0, 'rgba(255, 196, 70, .28)'); g.addColorStop(1, 'rgba(255, 196, 70, 0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const s of sparks) {
+      s.y -= s.v; s.sway += .012;
+      if (s.y < -.05) Object.assign(s, make(false));
+      const push = (s.x - pointer.x) * .02;
+      const x = (s.x + Math.sin(s.sway) * .012 + push) * W, y = s.y * H;
+      const a = s.a * Math.min(1, s.y * 1.6) * (.65 + .35 * Math.sin(s.sway * 3));
+      const rg = ctx.createRadialGradient(x, y, 0, x, y, s.r * 4);
+      rg.addColorStop(0, `rgba(${s.hue[0]},${s.hue[1]},${s.hue[2]},${a})`); rg.addColorStop(1, `rgba(${s.hue[0]},${s.hue[1]},${s.hue[2]},0)`);
+      ctx.fillStyle = rg; ctx.fillRect(x - s.r * 4, y - s.r * 4, s.r * 8, s.r * 8);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  function loop(t) { if (visible) frame(t); raf = requestAnimationFrame(loop); }
+  resize(); addEventListener('resize', resize, { passive: true });
+  addEventListener('pointermove', (e) => { pointer.tx = e.clientX / innerWidth; pointer.ty = e.clientY / innerHeight; }, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
+  if (reduce) frame(0); else raf = requestAnimationFrame(loop);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!reduce && !raf) raf = requestAnimationFrame(loop); });
+  return () => cancelAnimationFrame(raf);
+}

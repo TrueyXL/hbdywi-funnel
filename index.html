@@ -8,10 +8,10 @@
 <meta property="og:title" content="How Bad Do You Want It? · Imani Green">
 <meta property="og:description" content="Volume One: The Work Starts Here. A 24-day journey to start making moves.">
 <meta property="og:image" content="img/og.jpg">
-<meta name="theme-color" content="#fbf6f0">
+<meta name="theme-color" content="#66061e">
 <script>try { if (!localStorage.getItem('hb_gate') || /[?&]gate=1/.test(location.search)) document.documentElement.classList.add('gated'); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235a0a22'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='17' fill='%23e8c27a'%3EIG%3C/text%3E%3C/svg%3E">
 </head>
@@ -30,16 +30,19 @@
 
 <main id="main">
   <!-- HERO -->
-  <section class="hero" id="top">
+  <section class="hero hero-dark" id="top">
+    <canvas class="embers" aria-hidden="true"></canvas>
     <div class="wrap hero-grid">
       <div>
         <span class="hello fade hidden" id="hello" style="--i:0"><i aria-hidden="true"></i><span></span></span>
         <span class="eyebrow fade" style="--i:0" data-bind="author_line">Imani Green · Volume One</span>
-        <h1><span class="line"><span style="--i:0">How bad do</span></span><span class="line"><span style="--i:1">you <em>want it?</em></span></span></h1>
+        <h1 class="cover-title"><span class="line"><span style="--i:0">How bad</span></span><span class="line"><span style="--i:1">do you</span></span><span class="line want"><span style="--i:2">want <b>it?</b></span></span></h1>
         <p class="tag fade" style="--i:1">You were never meant to walk it alone.</p>
+        <p class="vol-line fade" style="--i:2"><span>Volume One</span><b>The Work Starts Here</b></p>
+        <p class="brush fade" style="--i:2">A 24-Day Journey to Start Making Moves</p>
         <p class="lede fade" style="--i:2" data-bind="promise">Your dream isn’t dead; it’s waiting on you to become capable of carrying it. Take the guided 24-day journey through the book or alongside a cohort, and turn faith into finished work.</p>
         <div class="actions fade" style="--i:3">
-          <a class="btn bloom" href="#activation" data-cta="hero_activation">Join the free Activation <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn gold" href="#activation" data-cta="hero_activation">Join the free Activation <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn ghost" href="#" data-amazon="paperback" data-src="hero">Buy Volume One</a>
         </div>
         <div class="meta fade" style="--i:4"><span>45 minutes</span><span>Live on Zoom</span><span>Twice a month</span></div>
@@ -50,6 +53,7 @@
       </div>
     </div>
     <a class="scroll-cue" href="#you-or-statement" aria-label="Scroll down"><i></i>Scroll</a>
+    <svg class="swoosh" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V52C320 8 760 -6 1440 46V90Z" fill="var(--paper)"/><path d="M0 52C320 8 760 -6 1440 46" fill="none" stroke="var(--gold)" stroke-width="3"/></svg>
   </section>
 
   <!-- PERSONAL: shown after the welcome questions -->
@@ -93,7 +97,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Four ways to begin</span>
-        <h2 id="paths-h">Choose your <em>next step</em></h2>
+        <h2 id="paths-h" class="script-title"><span>Choose Your Next Step</span></h2>
         <p class="lede">You have what it takes. Let’s get you moving.</p>
       </div>
       <div class="paths" data-stagger>
@@ -310,10 +314,10 @@
   <!-- CLOSING -->
   <section class="closing" aria-labelledby="close-h">
     <div class="wrap reveal">
-      <h2 id="close-h" class="script">Let’s do this together</h2>
+      <h2 id="close-h" class="script">Let’s Do This Together!</h2>
       <p id="close-line">Get started today and make your next season count.</p>
       <div class="actions">
-        <a class="btn bloom" href="#activation" data-cta="close_activation">Reserve your free seat</a>
+        <a class="btn gold" href="#activation" data-cta="close_activation">Reserve your free seat</a>
         <a class="btn ghost" href="#book" data-cta="close_book">Get the book</a>
       </div>
     </div>

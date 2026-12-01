@@ -35,7 +35,7 @@ export function demoBar() {
   const cur = store.get('hb_demo_theme') || 'brand';
   bar.innerHTML = 'Demo preview: sample data only, no real emails, payments or bookings. '
     + '<label>Season look <select id="demo-season">' + Object.entries(THEMES).map(([k, t]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${t.label}</option>`).join('') + '</select></label> · '
-    + '<a class="cmp" href="classic/">Compare: previous design</a> · <a href="./?gate=1">Replay welcome</a> · '
+    + '<span class="vsw">Design: <a href="./" class="cur">Hybrid (new)</a> <a href="grace/" class="">Grace</a> <a href="classic/" class="">Classic</a></span> · ' + '<a href="./?gate=1">Replay welcome</a> · '
     + '<a href="https://trueyxl.github.io/hbdywi-feedback/" target="_blank" rel="noopener">Give feedback</a> · <a href="#" id="demo-reset">Reset demo</a>';
   document.body.prepend(bar);
   bar.querySelector('#demo-reset').onclick = (e) => { e.preventDefault(); localStorage.removeItem('hb_demo'); location.reload(); };
