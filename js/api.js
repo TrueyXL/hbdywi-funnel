@@ -23,7 +23,7 @@ export function track(type, meta = {}) {
 }
 
 export function amazonHref(format = 'paperback', src = 'site') {
-  if (DEMO) return 'https://www.amazon.com/s?k=' + encodeURIComponent('HBDYWI Imani Green');
+  if (DEMO) return 'https://www.amazon.com/dp/B0HSSKL9TJ'; // Volume One on Amazon (all formats are on this page)
   const v = vid();
   return `go/amazon?f=${encodeURIComponent(format)}&src=${encodeURIComponent(src)}&vid=${encodeURIComponent(v)}`;
 }
