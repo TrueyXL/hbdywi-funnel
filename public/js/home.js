@@ -1,5 +1,8 @@
 import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, money, esc, formData, busy, say, store, header, applyTheme, BLOOM_SVG } from './common.js';
 import { api, track, amazonHref, demoBar, DEMO } from './api.js';
+import { startAmbient } from './ambient.js';
+import { runGate, recommend, firePhrase, WAITING, BLOCKERS } from './gate.js';
+import { initMotion, playHero } from './motion.js';
 
 demoBar();
 header();
@@ -152,3 +155,35 @@ if (store.get('hb_amazon')) $('#welcome-back').classList.remove('hidden');
 $$('[data-cta]').forEach((el) => el.addEventListener('click', () => track('cta_click', { cta: el.dataset.cta })));
 
 load();
+
+// ---------------- welcome gate, living background, personalisation ----------------
+startAmbient();
+initMotion();
+
+function personalize(g) {
+  if (!g?.name) return;
+  const hello = $('#hello');
+  hello.querySelector('span').textContent = `Welcome, ${g.name}`;
+  hello.classList.remove('hidden');
+  const r = recommend(g);
+  $('#you-it').textContent = `“${g.it}”`;
+  const label = (list, v) => (list.find(([k]) => k === v) || [, ''])[1];
+  $('#you-stats').innerHTML = [label(WAITING, g.waiting) && `Waiting: ${label(WAITING, g.waiting).toLowerCase()}`, label(BLOCKERS, g.blocker)]
+    .filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join('');
+  $('#you-fire').innerHTML = Array.from({ length: 10 }, (_, i) => `<i class="${i < g.fire ? 'on' : ''}"></i>`).join('');
+  $('#you-fire-text').textContent = `${g.fire}/10 · ${firePhrase(g.fire)}`;
+  $('#you-rec-title').textContent = r.title;
+  $('#you-rec-why').textContent = r.why;
+  const cta = $('#you-rec-cta'); cta.textContent = r.cta; cta.href = r.href;
+  $('#you').classList.remove('hidden');
+  $$('.path').forEach((p) => p.classList.toggle('rec', p.dataset.path === r.key));
+  for (const id of ['#a-first', '#c-first', '#w-first', '#z-first']) { const i = $(id); if (i && !i.value) i.value = g.name; }
+  $('#close-line').textContent = `${g.name}, get started today and make your next season count.`;
+}
+
+const force = new URLSearchParams(location.search).has('gate');
+runGate({ force, onPersonalize: personalize, track }).then((g) => {
+  personalize(g);
+  if (force) history.replaceState(null, '', location.pathname + location.search.replace(/([?&])gate=1&?/, '$1').replace(/[?&]$/, '') + location.hash);
+  playHero();
+});

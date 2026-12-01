@@ -193,3 +193,11 @@ npm test && git subtree push --prefix public origin gh-pages
 - **Content from `~/Downloads/imani`:** front cover cropped from the hardcover wrap (`img/cover-v1.jpg`), runners band (`img/start-line.jpg`), author photo (`img/imani-green.jpg`), back-cover blurb + "About the author" bio, excerpt = Introduction + opening of Day One, and `files/hbdywi-v1-day-one.pdf` (title, copyright, intro, how to use, full Day One: 21 pages).
 - The homepage HTML holds these as defaults; Admin → Settings (excerpt, bio, photo URL) overrides them when filled in.
 - The digital-companion PDF is a separate developer brief for a 24-day workbook app (MY IT, MOVE Log, Victory Record). Not built here.
+
+## v4: "grace" redesign + welcome gate (2026-12-01)
+
+- **`public/classic/`** is a frozen copy of the v3 design (always demo data, `noindex`), linked from the demo bar ("Compare: previous design") so the client can compare. Delete the folder once a design is chosen.
+- **Look:** ivory/blush/wine/champagne-gold (still the book palette), Cormorant Garamond + Great Vibes + system/Inter sans, frosted header, pill buttons, bento pathway cards, arch-framed author photo.
+- **Living background:** `js/ambient.js` paints slow drifting light + rising golden motes on a fixed canvas (theme-aware, follows the pointer gently, pauses in hidden tabs, still frame for reduced motion).
+- **Motion:** `js/motion.js` — hero line-by-line rise, 3D cover that follows the pointer, parallax band/photo, staggered blur-to-sharp reveals, reading progress line, active nav link.
+- **Welcome gate:** `js/gate.js` — name + 4 questions (what's your "it", how long waiting, what gets in the way, 1–10 how bad), night sky that brightens with each answer, sunrise reveal. Stored in `localStorage.hb_gate` so returning visitors skip it; `?gate=1` replays it. Answers personalise the page (greeting, "Your starting point" card, recommended pathway, prefilled first names). Only the multiple-choice answers are sent to analytics (`gate_complete` event).

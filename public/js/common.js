@@ -61,7 +61,7 @@ export const BLOOM_SVG = '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true
 // Every preset stays in the Volume One cover family (burgundy, cover red, gold, cream);
 // the seasons only shift temperature so the book cover always looks at home.
 export const THEMES = {
-  brand:  { label: 'Book (default)', paper: '#fcf4e8', paper2: '#f6e8d4', card: '#fffcf6', ink: '#2b0b10', ink2: '#5e3a3a', line: '#ecdcc4', deep: '#66061e', accent: '#b2050a', soft: '#f8e1d6', gold: '#f4b618', cta: '#f4b618', ctaInk: '#3d0612', heroA: '#3a0208', heroB: '#8f0410', accentDark: '#ffc94a' },
+  brand:  { label: 'Book · grace (default)', paper: '#fbf6f0', paper2: '#f6ebe4', card: '#fffdfa', ink: '#26121a', ink2: '#5d4249', line: '#ecdcd3', deep: '#5a0a22', accent: '#a3132b', soft: '#f7e3e1', gold: '#d4a64a', cta: '#d4a64a', ctaInk: '#3a0614', heroA: '#2a0610', heroB: '#7a0f24', accentDark: '#f2b8a8' },
   winter: { label: 'Winter · wine & champagne', paper: '#f7f3f1', paper2: '#ede5e3', card: '#fffdfc', ink: '#22101a', ink2: '#574250', line: '#e2d6d6', deep: '#4a0a23', accent: '#9e0b2f', soft: '#f3dfe3', gold: '#d8b45a', cta: '#d8b45a', ctaInk: '#2c0716', heroA: '#1e030c', heroB: '#5f0b26', accentDark: '#f0cf7e' },
   spring: { label: 'Spring · rose & honey', paper: '#fdf6f1', paper2: '#f9e8e1', card: '#fffdfb', ink: '#2c0f14', ink2: '#613f44', line: '#f0dcd4', deep: '#7a0f2b', accent: '#c11f3a', soft: '#fbe0e2', gold: '#f2c14e', cta: '#f2c14e', ctaInk: '#3d0a18', heroA: '#4a0617', heroB: '#b0193a', accentDark: '#ffd36b' },
   summer: { label: 'Summer · sunrise', paper: '#fff6e8', paper2: '#fde9cc', card: '#fffcf5', ink: '#2d1208', ink2: '#67412c', line: '#f3dcbc', deep: '#7c0a12', accent: '#b8360a', soft: '#fde4d2', gold: '#ffb707', cta: '#ffb707', ctaInk: '#3b0a0a', heroA: '#5a0505', heroB: '#d0400c', accentDark: '#ffc94a' },
@@ -84,7 +84,7 @@ export function applyTheme(theme, { cache = true } = {}) {
   el.textContent = `:root{${light};${always};--focus:${t.accent}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${dark}}}
 :root[data-theme="dark"]{${dark}}`;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.deep);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.paper);
   document.documentElement.dataset.season = theme.preset || 'brand';
   if (cache) store.set('hb_theme', theme);
 }
