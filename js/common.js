@@ -58,14 +58,17 @@ export const BLOOM_SVG = '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true
 // The look is driven by a few colour tokens. Admin → Site → Theme picks a preset
 // (or "brand" with custom colours), and every page applies it on load. The last
 // theme is cached so returning visitors don't see a flash of the default colours.
+// Every preset stays in the Volume One cover family (burgundy, cover red, gold, cream);
+// the seasons only shift temperature so the book cover always looks at home.
 export const THEMES = {
-  brand:  { label: 'Brand (default)', paper: '#f6f1ea', paper2: '#efe6da', card: '#fffdf9', ink: '#23201c', ink2: '#5a524a', line: '#e2d8cb', deep: '#2f3a2f', accent: '#b4566e', soft: '#f3dfe3', gold: '#c9a45c', accentDark: '#e08ea2' },
-  winter: { label: 'Winter', paper: '#eef2f6', paper2: '#e2e9f0', card: '#fbfdff', ink: '#1b2230', ink2: '#4c5668', line: '#d3dce7', deep: '#1f2f4a', accent: '#8a2d3b', soft: '#f1dde0', gold: '#b8a46a', accentDark: '#e48a98' },
-  spring: { label: 'Spring', paper: '#f5f6ee', paper2: '#e9eedd', card: '#fffffa', ink: '#1f241c', ink2: '#525b49', line: '#dde3cf', deep: '#2f4a32', accent: '#c25a7c', soft: '#f6e0e8', gold: '#c7a94f', accentDark: '#ec97b2' },
-  summer: { label: 'Summer', paper: '#fbf5ea', paper2: '#f6e9d2', card: '#fffdf7', ink: '#26201a', ink2: '#5e5246', line: '#ecdcc2', deep: '#1f4b4f', accent: '#d0622f', soft: '#fbe3d5', gold: '#d8a640', accentDark: '#f2935f' },
-  autumn: { label: 'Autumn', paper: '#f5eee6', paper2: '#ece0d1', card: '#fffaf4', ink: '#2a1f18', ink2: '#5f4c3e', line: '#e2d2bf', deep: '#4a2e1f', accent: '#a8452a', soft: '#f2ddd2', gold: '#c08a3a', accentDark: '#e2866a' },
+  brand:  { label: 'Book (default)', paper: '#fcf4e8', paper2: '#f6e8d4', card: '#fffcf6', ink: '#2b0b10', ink2: '#5e3a3a', line: '#ecdcc4', deep: '#66061e', accent: '#b2050a', soft: '#f8e1d6', gold: '#f4b618', cta: '#f4b618', ctaInk: '#3d0612', heroA: '#3a0208', heroB: '#8f0410', accentDark: '#ffc94a' },
+  winter: { label: 'Winter · wine & champagne', paper: '#f7f3f1', paper2: '#ede5e3', card: '#fffdfc', ink: '#22101a', ink2: '#574250', line: '#e2d6d6', deep: '#4a0a23', accent: '#9e0b2f', soft: '#f3dfe3', gold: '#d8b45a', cta: '#d8b45a', ctaInk: '#2c0716', heroA: '#1e030c', heroB: '#5f0b26', accentDark: '#f0cf7e' },
+  spring: { label: 'Spring · rose & honey', paper: '#fdf6f1', paper2: '#f9e8e1', card: '#fffdfb', ink: '#2c0f14', ink2: '#613f44', line: '#f0dcd4', deep: '#7a0f2b', accent: '#c11f3a', soft: '#fbe0e2', gold: '#f2c14e', cta: '#f2c14e', ctaInk: '#3d0a18', heroA: '#4a0617', heroB: '#b0193a', accentDark: '#ffd36b' },
+  summer: { label: 'Summer · sunrise', paper: '#fff6e8', paper2: '#fde9cc', card: '#fffcf5', ink: '#2d1208', ink2: '#67412c', line: '#f3dcbc', deep: '#7c0a12', accent: '#b8360a', soft: '#fde4d2', gold: '#ffb707', cta: '#ffb707', ctaInk: '#3b0a0a', heroA: '#5a0505', heroB: '#d0400c', accentDark: '#ffc94a' },
+  autumn: { label: 'Autumn · oxblood & amber', paper: '#f8efe4', paper2: '#efe0cd', card: '#fffaf3', ink: '#2a120c', ink2: '#5f3f30', line: '#e6d3bc', deep: '#5a0e12', accent: '#a3320b', soft: '#f3dccd', gold: '#d99a1e', cta: '#d99a1e', ctaInk: '#2e0a06', heroA: '#2e0706', heroB: '#7a1d0b', accentDark: '#f0b44a' },
 };
 const TOKEN = { paper: '--paper', paper2: '--paper-2', card: '--card', ink: '--ink', ink2: '--ink-2', line: '--line', deep: '--forest', accent: '--bloom', soft: '--bloom-soft', gold: '--gold' };
+const ALWAYS = { cta: '--cta', ctaInk: '--cta-ink', heroA: '--hero-a', heroB: '--hero-b' }; // same in light + dark
 
 /** theme: {preset: 'winter', custom: {accent:'#...', ...}} → injects a <style> overriding the light tokens + dark accent. */
 export function applyTheme(theme, { cache = true } = {}) {
@@ -74,13 +77,14 @@ export function applyTheme(theme, { cache = true } = {}) {
   const t = { ...base, ...(theme.preset === 'custom' || theme.preset === 'brand' ? theme.custom || {} : {}) };
   const ok = (v) => /^#[0-9a-f]{3,8}$/i.test(v || '');
   const light = Object.entries(TOKEN).filter(([k]) => ok(t[k])).map(([k, v]) => `${v}:${t[k]}`).join(';');
-  const dark = ok(t.accentDark) ? `--bloom:${t.accentDark};--focus:${t.accentDark}` : '';
+  const always = Object.entries(ALWAYS).filter(([k]) => ok(t[k])).map(([k, v]) => `${v}:${t[k]}`).join(';');
+  const dark = [always, ok(t.accentDark) ? `--bloom:${t.accentDark};--focus:${t.accentDark}` : ''].filter(Boolean).join(';');
   let el = document.getElementById('theme-tokens');
   if (!el) { el = document.createElement('style'); el.id = 'theme-tokens'; document.head.appendChild(el); }
-  el.textContent = `:root{${light};--focus:${t.accent}}
+  el.textContent = `:root{${light};${always};--focus:${t.accent}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${dark}}}
 :root[data-theme="dark"]{${dark}}`;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.paper);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.deep);
   document.documentElement.dataset.season = theme.preset || 'brand';
   if (cache) store.set('hb_theme', theme);
 }
