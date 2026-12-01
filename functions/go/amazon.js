@@ -15,6 +15,6 @@ export async function onRequestGet({ request, env, waitUntil }) {
     waitUntil(client.insert('events', [{ type: 'amazon_click', path: '/go/amazon', visitor_id: clean(u.searchParams.get('vid') || '', 64),
       meta: { format: f || 'default', src: clean(u.searchParams.get('src') || '', 40), country: request.cf?.country } }]).catch(() => {}));
   } catch (e) { console.error('amazon', e.message); }
-  if (!/^https:\/\//.test(target) || target.includes('{{')) target = 'https://www.amazon.com/s?k=' + encodeURIComponent('HBDYWI Imani Green');
+  if (!/^https:\/\//.test(target) || target.includes('{{')) target = 'https://www.amazon.com/dp/B0HSSKL9TJ';
   return Response.redirect(target, 302);
 }
