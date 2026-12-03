@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JCUobjBp/LEktCRIk7MLbg4Ic2ZQI3XoISWYh8q/8D8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You're enrolled · How Bad Do You Want It?</title>
 <meta name="robots" content="noindex">
@@ -16,7 +18,7 @@
 <header class="top"><div class="wrap"><a class="brand" href="./"><span class="brand-name">Imani Green</span><span class="brand-sub" data-bind="brand">How Bad Do You Want It?</span></a><a class="btn sm ghost" href="./">Home</a></div></header>
 <main id="main" class="page"><div class="wrap narrow">
 
-<div class="card center stack" id="cs" role="status"><div style="font-size:2.4rem">⏳</div><h1 style="font-size:2rem">Confirming your payment…</h1></div>
+<div class="card center stack" id="cs" role="status"><div style="font-size:2.4rem">⏳</div><h1 style="font-size:2rem">Thank you!</h1></div>
 </div></main>
 <footer class="foot"><div class="wrap"><span>© Imani Green · <span data-bind="brand">How Bad Do You Want It?</span></span><span><a href="privacy">Privacy</a></span></div></footer>
 <script type="module">
@@ -24,22 +26,13 @@ import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, esc, formData, busy, sa
 import { api, track, demoBar, DEMO, amazonHref, loadSite } from './js/api.js';
 demoBar(); header(); $$('[data-bloom]').forEach((el) => (el.outerHTML = BLOOM_SVG)); loadSite();
 
-const sid = params.get('session_id');
-async function poll(n = 0) {
-  try {
-    const r = await api('cohort/status?session_id=' + encodeURIComponent(sid || 'demo'));
-    if (r.status === 'paid') {
-      $('#cs').innerHTML = `<div style="font-size:2.4rem">🌸</div><h1 style="font-size:2rem">You're enrolled!</h1>
-        <p>Welcome to the <b>${esc(r.cohort.name)}</b>, starting ${esc(fmtDate(r.cohort.starts_at, viewerTz()))}.</p>
-        <p class="muted">Your payment confirmation and welcome email are on the way. Your workbook and meeting link arrive before we start.</p>
-        <p>The book is a separate purchase. <a target="_blank" rel="noopener" href="${amazonHref('paperback', 'cohort_success')}">Get Volume One on Amazon →</a></p>`;
-      return;
-    }
-  } catch {}
-  if (n < 15) setTimeout(() => poll(n + 1), 2000);
-  else $('#cs').innerHTML = '<h1 style="font-size:2rem">Payment received</h1><p class="muted">Your confirmation email will arrive shortly. If not, reply to any of our emails and we will sort it out.</p>';
-}
-poll();
+// Back from the Impact Conservatory checkout (Wix). Wix sends the receipt; this page just welcomes them.
+$('#cs').innerHTML = `<div style="font-size:2.4rem">🌸</div><h1 style="font-size:2rem">Thank you, you're registered!</h1>
+  <p>Welcome to the <b>How Bad Do You Want It?</b> cohort, starting <b>Monday, January 4, 2027 at 6:00 PM Pacific</b>.</p>
+  <p class="muted">Your payment confirmation comes from Impact Conservatory. Imani will email your workbook and meeting link before we start.</p>
+  <p>The book is a separate purchase. <a target="_blank" rel="noopener" href="${amazonHref('paperback', 'cohort_success')}">Get Volume One on Amazon →</a></p>
+  <p><a class="btn gold" href="./">Back to the site</a></p>`;
+track('cohort_return');
 
 </script>
 </body>

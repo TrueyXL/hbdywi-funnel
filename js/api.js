@@ -106,8 +106,7 @@ async function demo(path, method, body = {}) {
       book: { title: 'How Bad Do You Want It?', subtitle: 'Volume One', promise: null, cover_url: null, formats: ['paperback', 'hardcover'] },
       activation: { enabled: true, duration_min: 45, timezone: 'America/Los_Angeles', sessions },
       cohort: { enabled: true, waitlist_message: 'Enrollment is closed right now. Join the waitlist and you will be first to know when the next cohort opens.', cohorts: [
-        { id: 'demo-c1', name: 'Winter Cohort', starts_at: in5w.toISOString(), ends_at: new Date(in5w.getTime() + 24 * 86400000).toISOString(), schedule_text: 'Mondays · 6:00 PM Pacific · 2 hours', timezone: 'America/Los_Angeles', price_cents: 7200, currency: 'usd', capacity: 25, seats_left: 9, open: true },
-        { id: 'demo-c2', name: 'Spring Cohort', starts_at: in9w.toISOString(), ends_at: new Date(in9w.getTime() + 24 * 86400000).toISOString(), schedule_text: 'Mondays · 6:00 PM Pacific · 2 hours', timezone: 'America/Los_Angeles', price_cents: 7200, currency: 'usd', capacity: 25, seats_left: 0, open: false },
+        { id: 'jan-2027', name: 'January 2027 Cohort', starts_at: '2027-01-05T02:00:00.000Z', ends_at: '2027-01-29T02:00:00.000Z', schedule_text: 'Mondays · 6:00 PM Pacific · 2 hours', timezone: 'America/Los_Angeles', price_cents: 7380, currency: 'usd', capacity: 25, seats_left: null, open: true },
       ] },
       visit: { threshold: 5 },
     };
