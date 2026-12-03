@@ -141,8 +141,40 @@ $('#co-form').addEventListener('submit', async (e) => {
     'Wants updates': d.opt_in ? 'Yes' : 'No', Note: 'Sent to the Impact Conservatory checkout. Check there to confirm payment.',
   }).catch(() => {});
   track('cohort_checkout');
-  location.href = COHORT_CHECKOUT;
+  busy(btn, false);
+  openCheckout(f, d, c);
 });
+
+// Checkout opens inside the site; the visitor confirms when done, then sees the success message.
+function openCheckout(form, d, c) {
+  const back = document.activeElement;
+  const m = document.createElement('div');
+  m.className = 'pay-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Secure checkout');
+  m.innerHTML = `<div class="pay-box">
+    <div class="pay-head"><span><b>Secure checkout</b> · Impact Conservatory</span>
+      <span><a href="${COHORT_CHECKOUT}" target="_blank" rel="noopener" class="pay-tab">Open in a new tab</a><button type="button" class="pay-x" aria-label="Close checkout">×</button></span></div>
+    <div class="pay-frame"><div class="pay-loading">Loading secure checkout…</div><iframe src="${COHORT_CHECKOUT}" title="Cohort checkout" allow="payment" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="pay-foot"><span class="small">Click <b>Buy Tickets</b> above and complete your payment, then:</span>
+      <button type="button" class="btn gold pay-done">I've completed my payment</button></div></div>`;
+  document.body.append(m); document.documentElement.classList.add('pay-open');
+  const close = () => { m.remove(); document.documentElement.classList.remove('pay-open'); back?.focus?.(); };
+  m.querySelector('iframe').addEventListener('load', () => m.querySelector('.pay-loading')?.remove());
+  m.querySelector('.pay-x').onclick = close;
+  m.addEventListener('click', (e) => { if (e.target === m) close(); });
+  m.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  m.querySelector('.pay-done').onclick = () => {
+    close();
+    track('cohort_paid_confirmed');
+    if (!d.website) sendToImani(`Cohort payment completed (per visitor): ${d.first_name.trim()}`, { Name: [d.first_name, d.last_name].filter(Boolean).join(' ').trim(), Email: d.email.trim(),
+      Cohort: c ? c.name : d.cohort_id, Note: 'The visitor clicked "I have completed my payment". Confirm it in Impact Conservatory / Wix.' }).catch(() => {});
+    form.innerHTML = `<div class="center stack" role="status"><div style="font-size:2.4rem">🌸</div><h3>Thank you, you're registered!</h3>
+      <p>Welcome to the <b>${esc(c ? c.name : 'cohort')}</b>, starting <b>${esc(c ? fmt(c.starts_at, 'America/Los_Angeles', { weekday: 'long', month: 'long', timeZoneName: 'short' }) : 'soon')}</b>.</p>
+      <p class="muted">Your payment receipt comes from Impact Conservatory. Imani will email your workbook and meeting link to <b>${esc(d.email)}</b> before we start.</p>
+      <p><a href="#book">The book is a separate purchase: get Volume One →</a></p></div>`;
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  m.querySelector('.pay-x').focus();
+}
 
 $('#wl-form').addEventListener('submit', async (e) => {
   e.preventDefault();
