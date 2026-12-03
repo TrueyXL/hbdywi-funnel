@@ -183,7 +183,8 @@ function personalize(g) {
 }
 
 const force = new URLSearchParams(location.search).has('gate');
-runGate({ force, onPersonalize: personalize, track }).then((g) => {
+const skip = new URLSearchParams(location.search).has('skip'); // ?skip=1: open straight to the site (for showing the design)
+(skip ? Promise.resolve(null) : runGate({ force, onPersonalize: personalize, track })).then((g) => {
   personalize(g);
   if (force) history.replaceState(null, '', location.pathname + location.search.replace(/([?&])gate=1&?/, '$1').replace(/[?&]$/, '') + location.hash);
   playHero();

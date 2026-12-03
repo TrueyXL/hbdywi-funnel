@@ -9,7 +9,7 @@
 <meta property="og:description" content="Volume One: The Work Starts Here. A 24-day journey to start making moves.">
 <meta property="og:image" content="img/og.jpg">
 <meta name="theme-color" content="#66061e">
-<script>try { if (!localStorage.getItem('hb_gate') || /[?&]gate=1/.test(location.search)) document.documentElement.classList.add('gated'); } catch (e) {}</script>
+<script>try { if (!/[?&]skip=1/.test(location.search) && (!localStorage.getItem('hb_gate') || /[?&]gate=1/.test(location.search))) document.documentElement.classList.add('gated'); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
