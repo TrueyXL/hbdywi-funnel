@@ -74,15 +74,33 @@ $('#act-form').addEventListener('submit', async (e) => {
   if (!d.first_name?.trim() || !f.email.checkValidity()) return say(msg, 'Please enter your first name and a valid email.');
   busy(btn, true, 'Reserving…'); say(msg, '');
   try {
-    const r = await api('activation/register', { method: 'POST', body: { ...d, tz } });
     const s = cfg.activation.sessions.find((x) => x.id === d.session_id);
+    if (!d.website) await notifyImani(d, s); // honeypot filled = bot, skip the email
+    const r = await api('activation/register', { method: 'POST', body: { ...d, tz } });
     f.innerHTML = `<div class="center stack" role="status"><div style="font-size:2.4rem">🌸</div><h3>${r.already_registered ? "You're already registered!" : "You're in!"}</h3>
-      <p>We just emailed your Zoom link and calendar invite to <b>${esc(d.email)}</b>.</p>
+      <p>Your seat is saved. Imani will email your Zoom link to <b>${esc(d.email)}</b> before the session.</p>
       <p class="muted">${esc(fmt(s.starts_at, tz, { weekday: 'long', month: 'long', timeZoneName: 'short' }))}</p>
       <p class="small muted">Don't see it? Check Promotions/Spam, then add us to your contacts.</p>
       <p><a href="#book">While you wait: get Volume One →</a></p></div>`;
   } catch (err) { say(msg, err.message); busy(btn, false); }
 });
+
+// Every activation signup is emailed to Imani (FormSubmit, same service as the feedback form).
+const SIGNUP_INBOX = 'sheryl.imani@gmail.com';
+async function notifyImani(d, s) {
+  const when = (zone) => fmt(s.starts_at, zone, { weekday: 'long', month: 'long', timeZoneName: 'short' });
+  const name = [d.first_name, d.last_name].filter(Boolean).map((x) => x.trim()).join(' ');
+  const res = await fetch('https://formsubmit.co/ajax/' + SIGNUP_INBOX, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      _subject: `New Activation signup: ${name}`, _template: 'table', _captcha: 'false',
+      Name: name, Email: d.email.trim(), Session: when('America/Los_Angeles'), 'Their local time': `${when(tz)} (${tz})`,
+      'Wants updates': d.opt_in ? 'Yes' : 'No', 'Signed up': new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles', timeZoneName: 'short' }),
+    }),
+  });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok || String(j.success) === 'false') throw new Error('Sorry, we could not save your seat just now. Please try again in a minute.');
+}
 
 // ---------------- cohort ----------------
 function renderCohorts(c) {
