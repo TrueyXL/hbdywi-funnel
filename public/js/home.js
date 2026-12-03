@@ -90,17 +90,22 @@ const SIGNUP_INBOX = 'sheryl.imani@gmail.com';
 async function notifyImani(d, s) {
   const when = (zone) => fmt(s.starts_at, zone, { weekday: 'long', month: 'long', timeZoneName: 'short' });
   const name = [d.first_name, d.last_name].filter(Boolean).map((x) => x.trim()).join(' ');
+  await sendToImani(`New Activation signup: ${name}`, {
+    Name: name, Email: d.email.trim(), Session: when('America/Los_Angeles'), 'Their local time': `${when(tz)} (${tz})`,
+    'Wants updates': d.opt_in ? 'Yes' : 'No',
+  });
+}
+async function sendToImani(subject, fields) {
   const res = await fetch('https://formsubmit.co/ajax/' + SIGNUP_INBOX, {
     method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({
-      _subject: `New Activation signup: ${name}`, _template: 'table', _captcha: 'false',
-      Name: name, Email: d.email.trim(), Session: when('America/Los_Angeles'), 'Their local time': `${when(tz)} (${tz})`,
-      'Wants updates': d.opt_in ? 'Yes' : 'No', 'Signed up': new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles', timeZoneName: 'short' }),
-    }),
+    body: JSON.stringify({ _subject: subject, _template: 'table', _captcha: 'false', ...fields,
+      'Signed up': new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles', timeZoneName: 'short' }) }),
   });
   const j = await res.json().catch(() => ({}));
   if (!res.ok || String(j.success) === 'false') throw new Error('Sorry, we could not save your seat just now. Please try again in a minute.');
 }
+// Cohort payments: Impact Conservatory event page. Set its post-checkout link to https://imanigreen.com/cohort-success
+const COHORT_CHECKOUT = 'https://www.impactconservatory.com/event-details/how-bad-do-you-want-it';
 
 // ---------------- cohort ----------------
 function renderCohorts(c) {
@@ -116,7 +121,7 @@ function renderCohorts(c) {
     <label class="cohort" ${x.open ? '' : 'aria-disabled="true" style="opacity:.6;cursor:not-allowed"'}>
       <input type="radio" name="cohort_id" value="${esc(x.id)}" ${x.open ? '' : 'disabled'} ${x.id === open[0].id ? 'checked' : ''}>
       <span class="meta"><b>${esc(x.name)}</b><span class="small muted">Starts ${esc(fmtDate(x.starts_at, tz))}${x.schedule_text ? ' · ' + esc(x.schedule_text) : ''}</span></span>
-      <span class="pill ${x.open ? (x.seats_left <= 5 ? 'warn' : 'ok') : ''}">${x.open ? `${x.seats_left} seats left` : 'Full'}</span>
+      <span class="pill ${x.open ? (x.seats_left != null && x.seats_left <= 5 ? 'warn' : 'ok') : ''}">${x.open ? (x.seats_left != null ? `${x.seats_left} seats left` : `Enrolling now · ${x.capacity} seats`) : 'Full'}</span>
     </label>`).join('') + `<p class="small muted" style="margin:0">Cohort full? <a href="#" id="to-waitlist">Join the waitlist</a> instead.</p>`;
   $('#to-waitlist').onclick = (e) => { e.preventDefault(); $('#co-form').classList.add('hidden'); $('#wl-form').classList.remove('hidden'); $('#wl-text').textContent = 'We will email you the moment the next cohort opens.'; };
   $('#co-pay').textContent = `Continue to secure checkout · ${money(open[0].price_cents, open[0].currency)}`;
@@ -129,11 +134,14 @@ $('#co-form').addEventListener('submit', async (e) => {
   if (!d.cohort_id) return say(msg, 'Please choose a cohort.');
   if (!d.first_name?.trim() || !f.email.checkValidity()) return say(msg, 'Please enter your first name and a valid email.');
   busy(btn, true, 'Opening secure checkout…'); say(msg, '');
-  try { const r = await api('cohort/checkout', { method: 'POST', body: d }); location.href = r.url; }
-  catch (err) {
-    busy(btn, false); say(msg, err.message);
-    if (err.data?.waitlist) { $('#co-form').classList.add('hidden'); $('#wl-form').classList.remove('hidden'); }
-  }
+  // Payment is taken on Imani's Impact Conservatory (Wix) event page; Imani gets a heads-up email first.
+  const c = (cfg.cohort.cohorts || []).find((x) => x.id === d.cohort_id);
+  if (!d.website) await sendToImani(`Cohort checkout started: ${[d.first_name, d.last_name].filter(Boolean).join(' ').trim()}`, {
+    Name: [d.first_name, d.last_name].filter(Boolean).join(' ').trim(), Email: d.email.trim(), Cohort: c ? c.name : d.cohort_id,
+    'Wants updates': d.opt_in ? 'Yes' : 'No', Note: 'Sent to the Impact Conservatory checkout. Check there to confirm payment.',
+  }).catch(() => {});
+  track('cohort_checkout');
+  location.href = COHORT_CHECKOUT;
 });
 
 $('#wl-form').addEventListener('submit', async (e) => {
