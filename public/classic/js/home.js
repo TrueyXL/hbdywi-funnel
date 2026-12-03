@@ -1,5 +1,5 @@
-import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, money, esc, formData, busy, say, store, header, applyTheme, BLOOM_SVG } from './common.js';
-import { api, track, amazonHref, demoBar, DEMO } from './api.js';
+import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, money, esc, formData, busy, say, store, header, applyTheme, BLOOM_SVG } from './common.js?v=202612031322';
+import { api, track, amazonHref, demoBar, DEMO } from './api.js?v=202612031322';
 
 demoBar();
 header();
