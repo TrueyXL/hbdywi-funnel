@@ -526,3 +526,33 @@ html.dawn main, html.dawn .top { animation: dawn 1.8s var(--ease) both; }
 .closing .btn.ghost { color: #fff7ec; border-color: rgba(255, 247, 236, .55); }
 footer.foot { background: var(--hero-a); color: #d9b9a8; border-top: 0; }
 footer.foot a { color: #f6d27a; }
+
+/* ====================================================================== */
+/* CLASSIC COLOURS (2026-12-03): the remaining grace champagne + wine     */
+/* accents swapped for the v3 cover gold / burgundy. Layout unchanged.    */
+/* ====================================================================== */
+.btn.gold, .top .btn { background: linear-gradient(135deg, #ffe08a, var(--gold) 60%, #d99a1e); border-color: transparent; color: var(--cta-ink); }
+.path .recb { background: var(--gold) !important; color: var(--cta-ink) !important; }
+.band::before { background: linear-gradient(90deg, rgba(58, 2, 8, .95) 0%, rgba(102, 6, 30, .86) 48%, rgba(102, 6, 30, .35) 100%); }
+.band h2 { color: #fff7ec; }
+.band h2::after { content: ""; display: block; width: 140px; height: 3px; margin-top: 16px; border-radius: 3px; background: var(--gold); }
+.band p { color: #fbe3d3; }
+.cover, .book3d .cover { box-shadow: 0 50px 90px -40px rgba(58, 2, 8, .75), 0 18px 30px -18px rgba(102, 6, 30, .5); }
+.demo-bar { background: #f6d27a; color: #2a0a0f; }
+.demo-bar a { color: #2a0a0f; }
+.demo-bar select { background-color: #fff7ec; color: #2a0a0f; border-color: #d99a1e; }
+.demo-bar .cmp, .vsw a.cur { background: #66061e; color: #fff7ec !important; }
+/* welcome intro: cover gold instead of champagne */
+#gate { color: #fff7ec; }
+.g-kicker, .g-panel h2 em, .g-score, .g-reveal .g-it { color: var(--gold); }
+.g-panel h2, .g-input { color: #fff7ec !important; }
+.g-input:focus { border-bottom-color: var(--gold) !important; }
+.g-opt[aria-pressed="true"] { background: rgba(244, 182, 24, .16); border-color: var(--gold); }
+.g-range { background: linear-gradient(90deg, var(--gold) var(--fill, 50%), rgba(255,255,255,.18) var(--fill, 50%)); }
+.g-range::-webkit-slider-thumb { background: radial-gradient(circle at 35% 30%, #fff3cf, var(--gold) 60%, #d99a1e); box-shadow: 0 0 24px rgba(244, 182, 24, .8); }
+.g-range::-moz-range-thumb { background: var(--gold); box-shadow: 0 0 24px rgba(244, 182, 24, .8); }
+.g-dots i.on { background: var(--gold); }
+.g-btn { background: linear-gradient(135deg, #ffe08a, var(--gold) 60%, #d99a1e); color: var(--cta-ink); box-shadow: 0 10px 40px -10px rgba(244, 182, 24, .6); }
+#gate { background: radial-gradient(120% 70% at 50% 120%, color-mix(in srgb, #f4b618 calc(var(--p) * 70%), #3a0208), transparent 70%),
+                    linear-gradient(180deg, #120104 0%, #2a0208 45%, color-mix(in srgb, #8f0410 calc(var(--p) * 100%), #3a0208) 100%); }
+#gate .horizon { background: radial-gradient(circle, rgba(255, 210, 90, calc(.15 + var(--p) * .7)) 0%, rgba(194, 65, 12, calc(.1 + var(--p) * .35)) 30%, transparent 62%); }
