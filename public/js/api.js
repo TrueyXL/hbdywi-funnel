@@ -4,7 +4,7 @@
 import { activationDates, visitSlots } from './time.js';
 import { store, vid, applyTheme, THEMES, $$ } from './common.js';
 
-export const DEMO = /github\.io$/.test(location.hostname) || location.protocol === 'file:' || new URLSearchParams(location.search).has('demo');
+export const DEMO = /(github\.io|imanigreen\.com)$/.test(location.hostname) || location.protocol === 'file:' || new URLSearchParams(location.search).has('demo');
 
 export async function api(path, { method = 'GET', body } = {}) {
   if (DEMO) return demo(path.replace(/^\//, ''), method, body);
