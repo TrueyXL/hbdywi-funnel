@@ -1,8 +1,8 @@
-import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, money, esc, formData, busy, say, store, header, applyTheme, BLOOM_SVG } from './common.js?v=202612031322';
-import { api, track, amazonHref, demoBar, DEMO } from './api.js?v=202612031322';
-import { startAmbient, startEmbers } from './ambient.js?v=202612031322';
-import { runGate, recommend, firePhrase, WAITING, BLOCKERS } from './gate.js?v=202612031322';
-import { initMotion, playHero } from './motion.js?v=202612031322';
+import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, money, esc, formData, busy, say, store, header, applyTheme, BLOOM_SVG } from './common.js?v=202612031332';
+import { api, track, amazonHref, demoBar, DEMO } from './api.js?v=202612031332';
+import { startAmbient, startEmbers } from './ambient.js?v=202612031332';
+import { runGate, recommend, firePhrase, WAITING, BLOCKERS } from './gate.js?v=202612031332';
+import { initMotion, playHero } from './motion.js?v=202612031332';
 
 demoBar();
 header();
@@ -154,15 +154,25 @@ function openCheckout(form, d, c) {
     <div class="pay-head"><span><b>Secure checkout</b> · Impact Conservatory</span>
       <span><a href="${COHORT_CHECKOUT}" target="_blank" rel="noopener" class="pay-tab">Open in a new tab</a><button type="button" class="pay-x" aria-label="Close checkout">×</button></span></div>
     <div class="pay-frame"><div class="pay-loading">Loading secure checkout…</div><iframe src="${COHORT_CHECKOUT}" title="Cohort checkout" allow="payment" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <div class="pay-foot"><span class="small">Click <b>Buy Tickets</b> above and complete your payment, then:</span>
-      <button type="button" class="btn gold pay-done">I've completed my payment</button></div></div>`;
+    <div class="pay-foot"><span class="small pay-note">Click <b>Buy Tickets</b> above and complete your payment. This button unlocks once your payment is confirmed.</span>
+      <button type="button" class="btn gold pay-done" disabled aria-disabled="true">I've completed my payment</button></div></div>`;
   document.body.append(m); document.documentElement.classList.add('pay-open');
-  const close = () => { m.remove(); document.documentElement.classList.remove('pay-open'); back?.focus?.(); };
+  const close = () => { m._cleanup?.(); m.remove(); document.documentElement.classList.remove('pay-open'); back?.focus?.(); };
   m.querySelector('iframe').addEventListener('load', () => m.querySelector('.pay-loading')?.remove());
   m.querySelector('.pay-x').onclick = close;
   m.addEventListener('click', (e) => { if (e.target === m) close(); });
   m.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-  m.querySelector('.pay-done').onclick = () => {
+  // Unlocks only when Impact Conservatory's post-payment link lands on /cohort-success (inside this frame,
+  // or in another tab via "Open in a new tab"); that page signals back here.
+  const doneBtn = m.querySelector('.pay-done');
+  const unlock = () => { if (!doneBtn.disabled) return; doneBtn.disabled = false; doneBtn.removeAttribute('aria-disabled');
+    m.querySelector('.pay-note').innerHTML = '<b>Payment confirmed.</b> Thank you!'; doneBtn.focus(); };
+  const onMsg = (e) => { if (e.origin === location.origin && e.data?.type === 'hbdywi-cohort-paid') unlock(); };
+  const onStore = (e) => { if (e.key === 'hb_cohort_paid') unlock(); };
+  addEventListener('message', onMsg); addEventListener('storage', onStore);
+  m._cleanup = () => { removeEventListener('message', onMsg); removeEventListener('storage', onStore); };
+  doneBtn.onclick = () => {
+    if (doneBtn.disabled) return;
     close();
     track('cohort_paid_confirmed');
     if (!d.website) sendToImani(`Cohort payment completed (per visitor): ${d.first_name.trim()}`, { Name: [d.first_name, d.last_name].filter(Boolean).join(' ').trim(), Email: d.email.trim(),

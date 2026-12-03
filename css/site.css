@@ -574,3 +574,4 @@ html.pay-open { overflow: hidden; }
 .pay-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
 .pay-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 12px 20px; border-top: 1px solid var(--line); background: var(--paper); }
 @media (max-width: 640px) { .pay-modal { padding: 0; } .pay-box { height: 100%; border-radius: 0; } .pay-foot { justify-content: center; text-align: center; } .pay-foot .btn { width: 100%; } }
+.pay-done:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.5); box-shadow: none; transform: none; }

@@ -1,8 +1,8 @@
 // API client. On Cloudflare Pages it talks to /api/*. On GitHub Pages (or ?demo=1)
 // it runs a self-contained DEMO that simulates the whole funnel in localStorage,
 // so the client can click through every pathway before accounts are connected.
-import { activationDates, visitSlots } from './time.js?v=202612031322';
-import { store, vid, applyTheme, THEMES, $$ } from './common.js?v=202612031322';
+import { activationDates, visitSlots } from './time.js?v=202612031332';
+import { store, vid, applyTheme, THEMES, $$ } from './common.js?v=202612031332';
 
 export const DEMO = /(github\.io|imanigreen\.com)$/.test(location.hostname) || location.protocol === 'file:' || new URLSearchParams(location.search).has('demo');
 
@@ -29,7 +29,7 @@ export function amazonHref(format = 'paperback', src = 'site') {
 }
 
 export function demoBar() {
-  if (!DEMO) return;
+  if (!DEMO || !new URLSearchParams(location.search).has('demo')) return; // live site: no demo bar (add ?demo=1 to see it)
   const bar = document.createElement('div');
   bar.className = 'demo-bar';
   const cur = store.get('hb_demo_theme') || 'brand';
@@ -48,7 +48,7 @@ export async function loadSite() {
   try { cfg = await api('config'); } catch { return null; }
   if (cfg?.site?.theme) applyTheme(cfg.site.theme);
   if (cfg?.site?.brand) $$('[data-bind="brand"]').forEach((el) => (el.textContent = cfg.site.brand));
-  import('./ambient.js?v=202612031322').then((m) => m.startAmbient({ density: .6 })).catch(() => {});
+  import('./ambient.js?v=202612031332').then((m) => m.startAmbient({ density: .6 })).catch(() => {});
   return cfg;
 }
 
