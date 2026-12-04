@@ -4,11 +4,12 @@
 // sunrise and opens the site. Answers stay on this device (localStorage), so a
 // returning visitor goes straight in. Only the multiple-choice answers are
 // counted anonymously for Imani's analytics.
-import { esc, store } from './common.js?v=202612031332';
-import { startStars } from './ambient.js?v=202612031332';
+import { esc, store } from './common.js?v=202612032148';
 
 const KEY = 'hb_gate';
-export const getGate = () => store.get(KEY);
+const COOKIE = 'hb_gate_done';
+const remember = () => { try { document.cookie = `${COOKIE}=1; max-age=31536000; path=/; SameSite=Lax; Secure`; } catch {} };
+export const getGate = () => { const g = store.get(KEY); if (g) remember(); return g || (document.cookie.includes(COOKIE + '=1') ? { done: true } : null); };
 export const clearGate = () => { try { localStorage.removeItem(KEY); } catch {} };
 
 export const WAITING = [
@@ -104,7 +105,7 @@ export function runGate({ force = false, onPersonalize, track } = {}) {
   let step = 0;
   const steps = [...el.querySelectorAll('.g-step')];
   const dots = [...el.querySelectorAll('.g-dots i')];
-  const stopStars = startStars(el.querySelector('canvas'), () => +getComputedStyle(el).getPropertyValue('--p') || 0);
+  const stopStars = () => {}; // no moving stars: kept simple for phones
   const nameIn = el.querySelector('#g-name'), itIn = el.querySelector('#g-it'), fire = el.querySelector('#g-fire');
 
   function progress() {
@@ -161,7 +162,7 @@ export function runGate({ force = false, onPersonalize, track } = {}) {
   return new Promise((resolve) => {
     el.querySelector('[data-enter]').addEventListener('click', () => {
       const data = { ...ans, at: new Date().toISOString(), v: 1 };
-      store.set(KEY, data);
+      store.set(KEY, data); remember();
       track?.('gate_complete', { waiting: ans.waiting, blocker: ans.blocker, fire: ans.fire });
       onPersonalize?.(data);
       el.classList.add('rise');

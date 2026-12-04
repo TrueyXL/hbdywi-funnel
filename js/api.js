@@ -1,8 +1,8 @@
 // API client. On Cloudflare Pages it talks to /api/*. On GitHub Pages (or ?demo=1)
 // it runs a self-contained DEMO that simulates the whole funnel in localStorage,
 // so the client can click through every pathway before accounts are connected.
-import { activationDates, visitSlots } from './time.js?v=202612031332';
-import { store, vid, applyTheme, THEMES, $$ } from './common.js?v=202612031332';
+import { activationDates, visitSlots } from './time.js?v=202612032148';
+import { store, vid, applyTheme, THEMES, $$ } from './common.js?v=202612032148';
 
 export const DEMO = /(github\.io|imanigreen\.com)$/.test(location.hostname) || location.protocol === 'file:' || new URLSearchParams(location.search).has('demo');
 
@@ -48,7 +48,7 @@ export async function loadSite() {
   try { cfg = await api('config'); } catch { return null; }
   if (cfg?.site?.theme) applyTheme(cfg.site.theme);
   if (cfg?.site?.brand) $$('[data-bind="brand"]').forEach((el) => (el.textContent = cfg.site.brand));
-  import('./ambient.js?v=202612031332').then((m) => m.startAmbient({ density: .6 })).catch(() => {});
+  import('./ambient.js?v=202612032148').then((m) => m.startAmbient({ density: .6 })).catch(() => {});
   return cfg;
 }
 
@@ -89,8 +89,9 @@ async function demo(path, method, body = {}) {
   const now = new Date();
 
   if (p === 'config') {
-    const sessions = activationDates({ weekdays: [3], nth: [2, 4], time: '18:00' }, 'America/Los_Angeles', now, 2).slice(0, 4)
-      .map((s, i) => ({ id: 'demo-s' + i, starts_at: s.toISOString(), duration_min: 45, full: false, seats_left: i === 0 ? 7 : null }));
+    const sessions = ['2026-12-17T02:00:00Z', '2026-12-31T02:00:00Z', '2027-01-14T02:00:00Z', '2027-01-28T02:00:00Z']
+      .filter((t) => new Date(t).getTime() + 45 * 60000 > now.getTime())
+      .map((t) => ({ id: 'act-' + t.slice(0, 10), starts_at: t, duration_min: 45, full: false, seats_left: null }));
     // next Monday 6 PM Pacific (≈ 02:00 UTC Tuesday) at least N weeks out
     const monday = (weeks) => { const d = new Date(now.getTime() + weeks * 7 * 86400000); d.setUTCDate(d.getUTCDate() + ((8 - d.getUTCDay()) % 7 || 7)); d.setUTCHours(2, 0, 0, 0); return d; };
     const in5w = monday(4), in9w = monday(10);
@@ -98,15 +99,11 @@ async function demo(path, method, body = {}) {
       site: { author: 'Imani Green', brand: 'How Bad Do You Want It?', updates_list_name: 'How Bad Do You Want It? updates', theme: { preset: store.get('hb_demo_theme') || 'brand' },
         author_photo_url: '', author_bio: '', volumes: ['Volume One'],
         excerpt: { title: 'A taste of Volume One', text: '', pdf_url: '' },
-        testimonials: [
-          { quote: 'Sample testimonial: this is where a reader’s words about the book will go.', name: 'Reader name · City' },
-          { quote: 'Sample testimonial: a short line about what changed for them after the cohort.', name: 'Cohort member' },
-          { quote: 'Sample testimonial: why reading it with their circle made the difference.', name: 'Circle leader' },
-        ] },
+        testimonials: [] },
       book: { title: 'How Bad Do You Want It?', subtitle: 'Volume One', promise: null, cover_url: null, formats: ['paperback', 'hardcover'] },
       activation: { enabled: true, duration_min: 45, timezone: 'America/Los_Angeles', sessions },
       cohort: { enabled: true, waitlist_message: 'Enrollment is closed right now. Join the waitlist and you will be first to know when the next cohort opens.', cohorts: [
-        { id: 'jan-2027', name: 'January 2027 Cohort', starts_at: '2027-01-05T02:00:00.000Z', ends_at: '2027-01-29T02:00:00.000Z', schedule_text: 'Mondays · 6:00 PM Pacific · 2 hours', timezone: 'America/Los_Angeles', price_cents: 7380, currency: 'usd', capacity: 25, seats_left: null, open: true },
+        { id: 'winter-1', name: 'Winter 1 Cohort', starts_at: '2027-01-05T02:00:00.000Z', ends_at: '2027-01-29T02:00:00.000Z', schedule_text: 'Mondays · 6:00 PM Pacific · 2 hours', timezone: 'America/Los_Angeles', price_cents: 7200, currency: 'usd', capacity: 25, seats_left: null, open: true },
       ] },
       visit: { threshold: 5 },
     };

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-PiqPZjukPVFQ/oj0Y7JOm6048emEyBaFL1UhbxEVloU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; frame-src 'self' https:; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QXKL+vv/mn3ydQz6vHu+JC/HLkbFCpsQBzbYBBKxDmE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; frame-src 'self' https:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Join an Accountability Circle · How Bad Do You Want It?</title>
@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#66061e">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=202612031332">
+<link rel="stylesheet" href="css/site.css?v=202612032148">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235a0a22'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='17' fill='%23e8c27a'%3EIG%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -22,50 +22,53 @@
 </div></main>
 <footer class="foot"><div class="wrap"><span>© Imani Green · <span data-bind="brand">How Bad Do You Want It?</span></span><span><a href="privacy">Privacy</a></span></div></footer>
 <script type="module">
-import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, esc, formData, busy, say, params, header, BLOOM_SVG } from './js/common.js?v=202612031332';
-import { api, track, demoBar, DEMO, amazonHref, loadSite } from './js/api.js?v=202612031332';
+import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, esc, formData, busy, say, params, header, BLOOM_SVG } from './js/common.js?v=202612032148';
+import { api, track, demoBar, DEMO, amazonHref, loadSite } from './js/api.js?v=202612032148';
 demoBar(); header(); $$('[data-bloom]').forEach((el) => (el.outerHTML = BLOOM_SVG)); loadSite();
 
-const code = (params.get('c') || (location.pathname.match(/\/j\/([A-Za-z0-9]+)/) || [])[1] || '').toUpperCase();
+import { hasDigital, productCards, checkout, emailImani, DIGITAL } from './js/shop.js?v=202612032148';
+const circle = (params.get('circle') || '').trim(), leader = (params.get('leader') || '').trim(), id = (params.get('id') || '').trim();
 track('page_view');
-async function load() {
-  const box = $('#jn');
-  let g; try { g = await api('join/' + code); } catch { box.innerHTML = '<h1>Invite not found</h1><p class="muted">Ask your group leader to resend the link.</p>'; return; }
-  const when = [g.meeting_day, g.meeting_time && new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).format(new Date('2000-01-01T' + g.meeting_time + ':00Z')), g.frequency && g.frequency.toLowerCase()].filter(Boolean).join(' · ');
-  box.innerHTML = `
-    <span class="eyebrow">You're invited to an Accountability Circle</span>
-    <h1 style="font-size:clamp(2rem,6vw,3.2rem)">Join ${esc(g.name)}</h1>
-    <p class="lede">${g.leader_first_name ? esc(g.leader_first_name) + ' invited you to grow through <b>How Bad Do You Want It?</b> together.' : 'Grow through <b>How Bad Do You Want It?</b> together.'}${when ? `<br><span class="small muted">${esc(when)}${g.timezone ? ' (' + esc(g.timezone.replace(/_/g, ' ')) + ')' : ''}</span>` : ''}</p>
-    <form class="card" id="j-form" style="margin-top:24px" novalidate>
+const box = $('#jn');
+if (!circle) {
+  box.innerHTML = '<h1>Invite not found</h1><p class="muted">Ask your circle leader to resend the link.</p>';
+} else {
+  const head = `<span class="eyebrow">You're invited to an Accountability Circle</span>
+    <h1 style="font-size:clamp(2rem,6vw,3.2rem)">Join ${esc(circle)}</h1>
+    <p class="lede">${leader ? esc(leader) + ' invited you to grow through <b>How Bad Do You Want It?</b> together.' : 'Grow through <b>How Bad Do You Want It?</b> together.'}</p>`;
+  if (!hasDigital()) {
+    box.innerHTML = head + `<div class="card circle-gate"><div class="steps-mini"><b>Step 1 of 2</b> · Choose your digital product</div>
+      <p class="muted">Each member joins with one Volume One digital product. Pick yours:</p>
+      ${productCards(DIGITAL)}
+      <p class="small muted">Secure checkout with Stripe. You'll come straight back here to finish joining. The paperback is still available separately on Amazon.</p></div>`;
+    box.querySelectorAll('[data-buy]').forEach((b) => (b.onclick = () => checkout(b.dataset.buy, { flow: 'join', join_url: location.href })));
+  } else {
+    box.innerHTML = head + `<form class="card" id="j-form" style="margin-top:24px" novalidate>
+      <div class="steps-mini"><b>Step 2 of 2</b> · Purchase confirmed ✓ Join the circle</div>
       <div class="row two">
         <div class="field"><label for="j-first">First name</label><input id="j-first" name="first_name" type="text" autocomplete="given-name" required></div>
         <div class="field"><label for="j-last">Last name</label><input id="j-last" name="last_name" type="text" autocomplete="family-name" required></div>
       </div>
       <div class="field"><label for="j-email">Email</label><input id="j-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
-      <div class="field"><label for="j-vol">Which volume have you purchased?</label><select id="j-vol" name="purchased_volume" required><option value="">Choose…</option>${(g.volumes || ['Volume One']).map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join('')}<option value="none">Not yet</option></select></div>
-      <div class="field"><label class="check"><input type="checkbox" name="opt_in"> <span>Also send me updates about the book, cohorts and ${esc(g.updates_list_name || 'How Bad Do You Want It?')}. <span class="muted">(optional, joining the circle never subscribes you)</span></span></label></div>
+      <div class="field"><label class="check"><input type="checkbox" name="opt_in"> <span>Also send me updates about the book and cohorts. <span class="muted">(optional)</span></span></label></div>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn bloom block" type="submit">Join the circle</button>
       <div class="msg" id="j-msg" aria-live="polite"></div>
     </form>`;
-  $('#j-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const f = e.currentTarget, btn = f.querySelector('button[type=submit]'), msg = $('#j-msg'), d = formData(f);
-    if (!d.first_name?.trim() || !d.last_name?.trim() || !f.email.checkValidity()) return say(msg, 'Please enter your first name, last name and a valid email.');
-    if (!d.purchased_volume) return say(msg, 'Please tell us which volume you have purchased (or choose "Not yet").');
-    busy(btn, true, 'Joining…'); say(msg, '');
-    try {
-      const r = await api('join/' + code, { method: 'POST', body: d });
+    $('#j-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.currentTarget, btn = f.querySelector('button[type=submit]'), msg = $('#j-msg'), d = formData(f);
+      if (!d.first_name?.trim() || !d.last_name?.trim() || !f.email.checkValidity()) return say(msg, 'Please enter your first name, last name and a valid email.');
+      busy(btn, true, 'Joining…'); say(msg, '');
+      try {
+        if (!d.website) await emailImani(`Circle member joined: ${circle}${id ? ' (' + id + ')' : ''}`, {
+          Circle: circle, 'Circle ID': id, 'Circle leader': leader, Member: `${d.first_name.trim()} ${d.last_name.trim()}`, Email: d.email.trim(), 'Wants updates': d.opt_in ? 'Yes' : 'No' });
+      } catch (err) { busy(btn, false); return say(msg, err.message); }
       f.outerHTML = `<div class="card center stack" style="margin-top:24px" role="status"><div style="font-size:2.4rem">🌸</div>
-        <h2>${r.already_member ? "You're already in. We've updated your details." : "You're in!"}</h2>
-        <p>Welcome to <b>${esc(r.group_name)}</b>. A confirmation is on its way to <b>${esc(d.email)}</b>.</p>
-        ${r.purchased ? '' : `<p>Grab your copy before the first meeting:</p><p><a class="btn" target="_blank" rel="noopener" href="${amazonHref('paperback', 'join')}">Get Volume One on Amazon</a></p>`}
-        <p class="small muted">${r.member_count} ${r.member_count === 1 ? 'person has' : 'people have'} joined so far.</p></div>`;
-    } catch (err) { busy(btn, false); say(msg, err.message); }
-  });
+        <h2>You're in!</h2><p>Welcome to <b>${esc(circle)}</b>. Imani has your details${leader ? ' and ' + esc(leader) + "'s circle is one step closer to its free author visit" : ''}.</p></div>`;
+    });
+  }
 }
-load();
-
 </script>
 </body>
 </html>

@@ -575,3 +575,38 @@ html.pay-open { overflow: hidden; }
 .pay-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 12px 20px; border-top: 1px solid var(--line); background: var(--paper); }
 @media (max-width: 640px) { .pay-modal { padding: 0; } .pay-box { height: 100%; border-radius: 0; } .pay-foot { justify-content: center; text-align: center; } .pay-foot .btn { width: 100%; } }
 .pay-done:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.5); box-shadow: none; transform: none; }
+
+/* ====================================================================== */
+/* SIMPLE + PHONE-FRIENDLY (Imani, 2026-12-03)                            */
+/* ====================================================================== */
+.reveal, .reveal.in { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+.embers, .ambient, canvas.ambient, #gate canvas { display: none !important; }
+.cover, .book3d .cover { transform: none !important; }
+.book3d .halo { animation: none !important; }
+@media (max-width: 899px) {
+  .book-sticky { position: static !important; top: auto; margin: 0 auto 28px; max-width: 260px; }
+  .split { grid-template-columns: 1fr !important; }
+}
+
+/* digital products */
+.prod-h { font-size: 1.35rem; margin: 30px 0 12px; }
+.prod-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 10px; }
+.prod { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); border-radius: 16px; background: var(--card); }
+.prod b { font-size: .98rem; line-height: 1.25; }
+.prod .prod-price { font: 600 1.25rem/1.2 var(--serif); color: var(--forest); }
+.prod .btn { margin-top: auto; align-self: flex-start; }
+.prod.best { border: 2px solid var(--gold); }
+.prod-tag { position: absolute; top: -11px; right: 12px; background: var(--gold); color: var(--cta-ink); font-size: .72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+
+/* cohort add-ons, zoom + next payment boxes */
+.addons { border: 1px dashed color-mix(in srgb, var(--gold) 60%, var(--line)); border-radius: 14px; padding: 12px 16px; margin: 6px 0 14px; }
+.addons legend { padding: 0 6px; font-weight: 600; }
+.addons .check { margin: 6px 0; }
+.zoom-box, .next-pay { display: grid; gap: 10px; justify-items: center; padding: 18px; margin: 16px auto; max-width: 460px; border-radius: 16px; background: color-mix(in srgb, var(--gold) 14%, var(--card)); border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line)); text-align: center; }
+.next-pay .btn { width: 100%; }
+.circle-gate { margin-top: 24px; }
+.circle-gate .steps-mini { display: flex; gap: 8px; align-items: center; font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
+.circle-gate .steps-mini b { color: var(--forest); }
+.cohort { flex-wrap: wrap; }
+.cohort .meta { flex: 1 1 180px; min-width: 0; }
+@media (max-width: 520px) { .cohort .pill { margin-left: 32px; } }
