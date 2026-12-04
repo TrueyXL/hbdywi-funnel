@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eF1pjK1VMHJh+IKv4YfdOeXmKlg/7/JmKOjIyOyTl2M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; frame-src 'self' https:; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-U7yssDouqTmgtpILsXI3o8NGYMV7MOD6o9C4lw9lCa4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; frame-src 'self' https:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start an Accountability Circle · How Bad Do You Want It?</title>
@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#66061e">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=202612031332">
+<link rel="stylesheet" href="css/site.css?v=202612032148">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235a0a22'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='17' fill='%23e8c27a'%3EIG%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -20,8 +20,9 @@
 
 <span class="eyebrow">Pathway 04 · Circle leaders</span>
 <h1 style="font-size:clamp(2rem,6vw,3.2rem)">Start your Accountability Circle</h1>
-<p class="lede">Register once and get a unique invite link for your members. When <b>5 people</b> join through it, your circle unlocks a free 30-minute virtual visit with the author.</p>
-<form class="card" id="g-form" style="margin-top:28px" novalidate>
+<p class="lede">Register once and get a unique invite link for your members. When <b>5 members</b> join through it, <b>each with a qualifying digital product purchase</b>, your circle unlocks a free 30-minute virtual visit with the author.</p>
+<div id="g-gate" class="card circle-gate hidden"></div>
+<form class="card hidden" id="g-form" style="margin-top:28px" novalidate>
   <div class="row two">
     <div class="field"><label for="g-first">Your first name</label><input id="g-first" name="first_name" type="text" autocomplete="given-name" required></div>
     <div class="field"><label for="g-last">Last name</label><input id="g-last" name="last_name" type="text" autocomplete="family-name"></div>
@@ -45,49 +46,70 @@
   <div class="field"><label class="check"><input type="checkbox" name="opt_in"> <span>Send me updates about the book, cohorts and How Bad Do You Want It?. <span class="muted">(optional)</span></span></label></div>
   <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="btn bloom block" type="submit">Create my circle + invite link</button>
-  <p class="small muted" style="margin:10px 0 0">You can update dates and schedule anytime from your dashboard. It won't create a second circle.</p>
+  <p class="small muted" style="margin:10px 0 0">Need to change something later? Just reply to Imani's email.</p>
   <div class="msg" id="g-msg" aria-live="polite"></div>
 </form>
 <div id="g-done" class="card hidden" style="margin-top:28px" role="status"></div>
 </div></main>
 <footer class="foot"><div class="wrap"><span>© Imani Green · <span data-bind="brand">How Bad Do You Want It?</span></span><span><a href="privacy">Privacy</a></span></div></footer>
 <script type="module">
-import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, esc, formData, busy, say, params, header, BLOOM_SVG } from './js/common.js?v=202612031332';
-import { api, track, demoBar, DEMO, amazonHref, loadSite } from './js/api.js?v=202612031332';
+import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, esc, formData, busy, say, params, header, BLOOM_SVG } from './js/common.js?v=202612032148';
+import { api, track, demoBar, DEMO, amazonHref, loadSite } from './js/api.js?v=202612032148';
 demoBar(); header(); $$('[data-bloom]').forEach((el) => (el.outerHTML = BLOOM_SVG)); loadSite();
 
 const TZS = ['America/Los_Angeles','America/Denver','America/Phoenix','America/Chicago','America/New_York','America/Toronto','America/Halifax','America/Anchorage','Pacific/Honolulu','Europe/London','Europe/Paris','Africa/Lagos','Africa/Johannesburg','Asia/Dubai','Asia/Kolkata','Asia/Singapore','Australia/Sydney'];
 function fillTz(sel, current) { const v = current || viewerTz(); const list = TZS.includes(v) ? TZS : [v, ...TZS];
   sel.innerHTML = list.map((t) => `<option value="${t}" ${t === v ? 'selected' : ''}>${t.replace(/_/g, ' ')} (${tzName(t)})</option>`).join(''); }
 
+import { hasDigital, productCards, checkout, emailImani, DIGITAL } from './js/shop.js?v=202612032148';
 fillTz($('#g-tz'));
 track('page_view');
+
+// Step 1: a qualifying digital purchase opens the circle.
+if (!hasDigital()) {
+  const g = $('#g-gate'); g.classList.remove('hidden');
+  g.innerHTML = `<div class="steps-mini"><b>Step 1 of 2</b> · Choose your digital product</div>
+    <h2 style="font-size:1.6rem">First, get your Volume One digital product</h2>
+    <p class="muted">Any one of these opens your circle. Your members will do the same when they join.</p>
+    ${productCards(DIGITAL)}
+    <p class="small muted">Secure checkout with Stripe. You'll come straight back here to register your circle. The paperback is still available separately on Amazon.</p>`;
+  g.querySelectorAll('[data-buy]').forEach((b) => (b.onclick = () => checkout(b.dataset.buy, { flow: 'start' })));
+} else {
+  $('#g-form').classList.remove('hidden');
+  $('#g-form').insertAdjacentHTML('afterbegin', '<div class="steps-mini"><b>Step 2 of 2</b> · Purchase confirmed ✓ Register your circle</div>');
+}
+
 $('#g-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = e.currentTarget, btn = f.querySelector('button[type=submit]'), msg = $('#g-msg'), d = formData(f);
   if (!d.first_name?.trim() || !f.email.checkValidity() || !d.group_name?.trim()) return say(msg, 'Please enter your name, a valid email and a circle name.');
   if (d.start_date && d.end_date && d.end_date < d.start_date) return say(msg, 'The end date must be after the start date.');
   busy(btn, true, 'Creating your circle…'); say(msg, '');
+  const id = Math.random().toString(36).slice(2, 8).toUpperCase();
+  const leader = [d.first_name, d.last_name].filter(Boolean).join(' ').trim();
+  const invite = `${location.origin}/join?circle=${encodeURIComponent(d.group_name.trim())}&leader=${encodeURIComponent(d.first_name.trim())}&id=${id}`;
   try {
-    const r = await api('groups/create', { method: 'POST', body: d });
-    f.classList.add('hidden');
-    const done = $('#g-done'); done.classList.remove('hidden');
-    done.innerHTML = `<div style="font-size:2.2rem">🌿</div><h2>${esc(d.group_name)} is ready</h2>
-      <p>Share this link with your members. We also emailed it to <b>${esc(d.email)}</b>.</p>
-      <div class="invite"><label class="sr" for="inv">Invite link</label><input id="inv" type="text" readonly value="${esc(r.invite_url)}"><button class="btn" type="button" id="copy">Copy link</button></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0">
-        <a class="btn sm ghost" href="sms:?&body=${encodeURIComponent('Join our Accountability Circle "' + d.group_name + '": ' + r.invite_url)}">Share by text</a>
-        <a class="btn sm ghost" href="mailto:?subject=${encodeURIComponent('Join ' + d.group_name)}&body=${encodeURIComponent('Join our Accountability Circle here: ' + r.invite_url)}">Share by email</a>
-        <button class="btn sm ghost hidden" type="button" id="share">Share…</button>
-      </div>
-      <a class="btn bloom" href="${esc(r.dashboard_url)}">Open my circle dashboard</a>
-      <p class="small muted" style="margin-top:12px">Bookmark your dashboard. That link is private to you.</p>`;
-    $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(r.invite_url); } catch { $('#inv').select(); document.execCommand('copy'); } $('#copy').textContent = 'Copied ✓'; track('invite_copied'); };
-    if (navigator.share) { const s = $('#share'); s.classList.remove('hidden'); s.onclick = () => navigator.share({ title: d.group_name, text: 'Join our Accountability Circle', url: r.invite_url }).then(() => track('invite_shared')).catch(() => {}); }
-    done.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  } catch (err) { busy(btn, false); say(msg, err.message); }
+    if (!d.website) await emailImani(`New Accountability Circle: ${d.group_name.trim()} (${id})`, {
+      'Circle': d.group_name.trim(), 'Circle ID': id, Leader: leader, Email: d.email.trim(), Goal: d.goal || '',
+      Dates: [d.start_date, d.end_date].filter(Boolean).join(' to '), Meets: [d.meeting_day, d.meeting_time, d.frequency].filter(Boolean).join(' · '),
+      'Time zone': d.timezone || '', 'Estimated size': d.est_size || '', 'Wants updates': d.opt_in ? 'Yes' : 'No', 'Invite link': invite });
+  } catch (err) { busy(btn, false); return say(msg, err.message); }
+  f.classList.add('hidden');
+  const done = $('#g-done'); done.classList.remove('hidden');
+  done.innerHTML = `<div style="font-size:2.2rem">🌿</div><h2>${esc(d.group_name)} is ready</h2>
+    <p>Share this link with your members. Each member buys a digital product and joins through it.</p>
+    <div class="invite"><label class="sr" for="inv">Invite link</label><input id="inv" type="text" readonly value="${esc(invite)}"><button class="btn" type="button" id="copy">Copy link</button></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0">
+      <a class="btn sm ghost" href="sms:?&body=${encodeURIComponent('Join our Accountability Circle "' + d.group_name + '": ' + invite)}">Share by text</a>
+      <a class="btn sm ghost" href="mailto:?subject=${encodeURIComponent('Join ' + d.group_name)}&body=${encodeURIComponent('Join our Accountability Circle here: ' + invite)}">Share by email</a>
+      <button class="btn sm ghost hidden" type="button" id="share">Share…</button>
+    </div>
+    <p class="muted">Imani has your circle (ID <b>${id}</b>). When <b>5 qualified members</b> have joined, she'll email <b>${esc(d.email)}</b> to book your free virtual author visit.</p>
+    <p class="small muted">Save your invite link: copy it into your notes now.</p>`;
+  $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(invite); } catch { $('#inv').select(); document.execCommand('copy'); } $('#copy').textContent = 'Copied ✓'; track('invite_copied'); };
+  if (navigator.share) { const sh = $('#share'); sh.classList.remove('hidden'); sh.onclick = () => navigator.share({ title: d.group_name, text: 'Join our Accountability Circle', url: invite }).then(() => track('invite_shared')).catch(() => {}); }
+  done.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
-
 </script>
 </body>
 </html>

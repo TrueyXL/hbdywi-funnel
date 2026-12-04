@@ -4,8 +4,8 @@
 // sunrise and opens the site. Answers stay on this device (localStorage), so a
 // returning visitor goes straight in. Only the multiple-choice answers are
 // counted anonymously for Imani's analytics.
-import { esc, store } from './common.js?v=202612031332';
-import { startStars } from './ambient.js?v=202612031332';
+import { esc, store } from './common.js?v=202612032148';
+import { startStars } from './ambient.js?v=202612032148';
 
 const KEY = 'hb_gate';
 export const getGate = () => store.get(KEY);

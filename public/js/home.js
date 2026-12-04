@@ -1,8 +1,8 @@
-import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, money, esc, formData, busy, say, store, header, applyTheme, BLOOM_SVG } from './common.js?v=202612031332';
-import { api, track, amazonHref, demoBar, DEMO } from './api.js?v=202612031332';
-import { startAmbient, startEmbers } from './ambient.js?v=202612031332';
-import { runGate, recommend, firePhrase, WAITING, BLOCKERS } from './gate.js?v=202612031332';
-import { initMotion, playHero } from './motion.js?v=202612031332';
+import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, money, esc, formData, busy, say, store, header, applyTheme, BLOOM_SVG } from './common.js?v=202612032148';
+import { api, track, amazonHref, demoBar, DEMO } from './api.js?v=202612032148';
+import { checkout, setIntent, ZOOM } from './shop.js?v=202612032148';
+import { runGate, recommend, firePhrase, WAITING, BLOCKERS } from './gate.js?v=202612032148';
+import { initMotion, playHero } from './motion.js?v=202612032148';
 
 demoBar();
 header();
@@ -78,9 +78,9 @@ $('#act-form').addEventListener('submit', async (e) => {
     if (!d.website) await notifyImani(d, s); // honeypot filled = bot, skip the email
     const r = await api('activation/register', { method: 'POST', body: { ...d, tz } });
     f.innerHTML = `<div class="center stack" role="status"><div style="font-size:2.4rem">🌸</div><h3>${r.already_registered ? "You're already registered!" : "You're in!"}</h3>
-      <p>Your seat is saved. Imani will email your Zoom link to <b>${esc(d.email)}</b> before the session.</p>
       <p class="muted">${esc(fmt(s.starts_at, tz, { weekday: 'long', month: 'long', timeZoneName: 'short' }))}</p>
-      <p class="small muted">Don't see it? Check Promotions/Spam, then add us to your contacts.</p>
+      <div class="zoom-box"><b>Your Zoom link</b><a class="btn gold" href="${esc(ZOOM.activation)}" target="_blank" rel="noopener">Join the Activation on Zoom</a>
+        <span class="small muted">Save this link and open it at the session time.</span></div>
       <p><a href="#book">While you wait: get Volume One →</a></p></div>`;
   } catch (err) { say(msg, err.message); busy(btn, false); }
 });
@@ -104,9 +104,6 @@ async function sendToImani(subject, fields) {
   const j = await res.json().catch(() => ({}));
   if (!res.ok || String(j.success) === 'false') throw new Error('Sorry, we could not save your seat just now. Please try again in a minute.');
 }
-// Cohort payments: Impact Conservatory event page. Set its post-checkout link to https://imanigreen.com/cohort-success
-const COHORT_CHECKOUT = 'https://www.impactconservatory.com/event-details/how-bad-do-you-want-it';
-
 // ---------------- cohort ----------------
 function renderCohorts(c) {
   const list = $('#co-list');
@@ -133,58 +130,18 @@ $('#co-form').addEventListener('submit', async (e) => {
   const d = formData(f);
   if (!d.cohort_id) return say(msg, 'Please choose a cohort.');
   if (!d.first_name?.trim() || !f.email.checkValidity()) return say(msg, 'Please enter your first name and a valid email.');
+  const addons = [...f.querySelectorAll('input[name=addon]:checked')].map((x) => x.value);
   busy(btn, true, 'Opening secure checkout…'); say(msg, '');
-  // Payment is taken on Imani's Impact Conservatory (Wix) event page; Imani gets a heads-up email first.
   const c = (cfg.cohort.cohorts || []).find((x) => x.id === d.cohort_id);
-  if (!d.website) await sendToImani(`Cohort checkout started: ${[d.first_name, d.last_name].filter(Boolean).join(' ').trim()}`, {
-    Name: [d.first_name, d.last_name].filter(Boolean).join(' ').trim(), Email: d.email.trim(), Cohort: c ? c.name : d.cohort_id,
-    'Wants updates': d.opt_in ? 'Yes' : 'No', Note: 'Sent to the Impact Conservatory checkout. Check there to confirm payment.',
+  const name = [d.first_name, d.last_name].filter(Boolean).join(' ').trim();
+  if (!d.website) await sendToImani(`Cohort checkout started: ${name}`, {
+    Name: name, Email: d.email.trim(), Cohort: c ? c.name : d.cohort_id, 'Add-ons chosen': addons.length ? addons.join(', ') : 'None',
+    'Wants updates': d.opt_in ? 'Yes' : 'No', Note: 'Sent to Stripe. Confirm the payment in your Stripe dashboard.',
   }).catch(() => {});
-  track('cohort_checkout');
-  busy(btn, false);
-  openCheckout(f, d, c);
+  track('cohort_checkout', { addons: addons.join(',') });
+  // Stripe: cohort first; the return page then offers each add-on in turn.
+  checkout('cohort', { email: d.email.trim(), flow: 'cohort', cohort_id: d.cohort_id, addons });
 });
-
-// Checkout opens inside the site; the visitor confirms when done, then sees the success message.
-function openCheckout(form, d, c) {
-  const back = document.activeElement;
-  const m = document.createElement('div');
-  m.className = 'pay-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Secure checkout');
-  m.innerHTML = `<div class="pay-box">
-    <div class="pay-head"><span><b>Secure checkout</b> · Impact Conservatory</span>
-      <span><a href="${COHORT_CHECKOUT}" target="_blank" rel="noopener" class="pay-tab">Open in a new tab</a><button type="button" class="pay-x" aria-label="Close checkout">×</button></span></div>
-    <div class="pay-frame"><div class="pay-loading">Loading secure checkout…</div><iframe src="${COHORT_CHECKOUT}" title="Cohort checkout" allow="payment" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <div class="pay-foot"><span class="small pay-note">Click <b>Buy Tickets</b> above and complete your payment. This button unlocks once your payment is confirmed.</span>
-      <button type="button" class="btn gold pay-done" disabled aria-disabled="true">I've completed my payment</button></div></div>`;
-  document.body.append(m); document.documentElement.classList.add('pay-open');
-  const close = () => { m._cleanup?.(); m.remove(); document.documentElement.classList.remove('pay-open'); back?.focus?.(); };
-  m.querySelector('iframe').addEventListener('load', () => m.querySelector('.pay-loading')?.remove());
-  m.querySelector('.pay-x').onclick = close;
-  m.addEventListener('click', (e) => { if (e.target === m) close(); });
-  m.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-  // Unlocks only when Impact Conservatory's post-payment link lands on /cohort-success (inside this frame,
-  // or in another tab via "Open in a new tab"); that page signals back here.
-  const doneBtn = m.querySelector('.pay-done');
-  const unlock = () => { if (!doneBtn.disabled) return; doneBtn.disabled = false; doneBtn.removeAttribute('aria-disabled');
-    m.querySelector('.pay-note').innerHTML = '<b>Payment confirmed.</b> Thank you!'; doneBtn.focus(); };
-  const onMsg = (e) => { if (e.origin === location.origin && e.data?.type === 'hbdywi-cohort-paid') unlock(); };
-  const onStore = (e) => { if (e.key === 'hb_cohort_paid') unlock(); };
-  addEventListener('message', onMsg); addEventListener('storage', onStore);
-  m._cleanup = () => { removeEventListener('message', onMsg); removeEventListener('storage', onStore); };
-  doneBtn.onclick = () => {
-    if (doneBtn.disabled) return;
-    close();
-    track('cohort_paid_confirmed');
-    if (!d.website) sendToImani(`Cohort payment completed (per visitor): ${d.first_name.trim()}`, { Name: [d.first_name, d.last_name].filter(Boolean).join(' ').trim(), Email: d.email.trim(),
-      Cohort: c ? c.name : d.cohort_id, Note: 'The visitor clicked "I have completed my payment". Confirm it in Impact Conservatory / Wix.' }).catch(() => {});
-    form.innerHTML = `<div class="center stack" role="status"><div style="font-size:2.4rem">🌸</div><h3>Thank you, you're registered!</h3>
-      <p>Welcome to the <b>${esc(c ? c.name : 'cohort')}</b>, starting <b>${esc(c ? fmt(c.starts_at, 'America/Los_Angeles', { weekday: 'long', month: 'long', timeZoneName: 'short' }) : 'soon')}</b>.</p>
-      <p class="muted">Your payment receipt comes from Impact Conservatory. Imani will email your workbook and meeting link to <b>${esc(d.email)}</b> before we start.</p>
-      <p><a href="#book">The book is a separate purchase: get Volume One →</a></p></div>`;
-    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  };
-  m.querySelector('.pay-x').focus();
-}
 
 $('#wl-form').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -192,9 +149,12 @@ $('#wl-form').addEventListener('submit', async (e) => {
   const d = formData(f);
   if (!d.first_name?.trim() || !f.email.checkValidity()) return say(msg, 'Please enter your first name and a valid email.');
   busy(btn, true, 'Adding you…');
-  try { await api('cohort/waitlist', { method: 'POST', body: d }); f.innerHTML = `<div class="center stack" role="status"><h3>You're on the list 🌱</h3><p class="muted">We'll email <b>${esc(d.email)}</b> as soon as the next cohort opens.</p></div>`; }
+  try { if (!d.website) await sendToImani(`Cohort waitlist: ${d.first_name.trim()}`, { Name: d.first_name.trim(), Email: d.email.trim(), 'Wants updates': d.opt_in ? 'Yes' : 'No' }); f.innerHTML = `<div class="center stack" role="status"><h3>You're on the list 🌱</h3><p class="muted">We'll email <b>${esc(d.email)}</b> as soon as the next cohort opens.</p></div>`; }
   catch (err) { busy(btn, false); say(msg, err.message); }
 });
+
+// ---------------- digital products (Stripe) ----------------
+$$('[data-buy]').forEach((b) => b.addEventListener('click', () => { track('buy_click', { product: b.dataset.buy }); checkout(b.dataset.buy, { flow: 'buy' }); }));
 
 // ---------------- Amazon: open in new tab, then invite (non-blocking) ----------------
 const sheet = $('#amz-sheet');
@@ -225,8 +185,6 @@ $$('[data-cta]').forEach((el) => el.addEventListener('click', () => track('cta_c
 load();
 
 // ---------------- welcome gate, living background, personalisation ----------------
-startAmbient();
-startEmbers(document.querySelector('.hero .embers'));
 initMotion();
 
 function personalize(g) {
