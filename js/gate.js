@@ -4,7 +4,7 @@
 // sunrise and opens the site. Answers stay on this device (localStorage), so a
 // returning visitor goes straight in. Only the multiple-choice answers are
 // counted anonymously for Imani's analytics.
-import { esc, store } from './common.js?v=202612032148';
+import { esc, store } from './common.js?v=202612081602';
 
 const KEY = 'hb_gate';
 const COOKIE = 'hb_gate_done';
