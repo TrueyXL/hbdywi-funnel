@@ -4,7 +4,7 @@
 //   cohort  -> https://imanigreen.com/cohort-success
 //   others  -> https://imanigreen.com/thanks?p=<key>   (ebook | audio | companion | bundle)
 // Those pages mark the purchase on this device and carry on with what the buyer was doing.
-import { store } from './common.js?v=202612032148';
+import { store } from './common.js?v=202612081602';
 
 export const PRODUCTS = {
   cohort:    { name: 'HBDYWI Cohort', price: '$72', url: 'https://buy.stripe.com/fZu14ne1F0Fl64mbvGgMw00' },

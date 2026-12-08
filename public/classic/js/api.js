@@ -1,8 +1,8 @@
 // API client. On Cloudflare Pages it talks to /api/*. On GitHub Pages (or ?demo=1)
 // it runs a self-contained DEMO that simulates the whole funnel in localStorage,
 // so the client can click through every pathway before accounts are connected.
-import { activationDates, visitSlots } from './time.js?v=202612032148';
-import { store, vid, applyTheme, THEMES, $$ } from './common.js?v=202612032148';
+import { activationDates, visitSlots } from './time.js?v=202612081602';
+import { store, vid, applyTheme, THEMES, $$ } from './common.js?v=202612081602';
 
 // Frozen 'classic' design kept for side-by-side comparison: always runs on demo data.
 export const DEMO = true;
