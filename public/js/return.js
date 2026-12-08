@@ -1,9 +1,15 @@
 // Shared by cohort-success.html and thanks.html: the buyer is back from Stripe.
-import { $, esc, fmt } from './common.js?v=202612081602';
-import { amazonHref, api, track } from './api.js?v=202612081602';
-import { PRODUCTS, ZOOM, markPaid, paid, intent, setIntent, checkout } from './shop.js?v=202612081602';
+import { $, esc, fmt } from './common.js?v=202612081733';
+import { amazonHref, api, track } from './api.js?v=202612081733';
+import { PRODUCTS, ZOOM, markPaid, paid, intent, setIntent, checkout, accessHtml, returnToOpener } from './shop.js?v=202612081733';
 
 export async function handleReturn(key) {
+  // Paid in the small Stripe window: tell the site tab, then close this window.
+  if (await returnToOpener(key)) {
+    $('#cs').innerHTML = `<div style="font-size:2.4rem">🌸</div><h1 style="font-size:2rem">Payment complete</h1>
+      <p class="muted">You can close this window: everything continues on the site.</p>`;
+    return;
+  }
   markPaid(key);
   track('stripe_return', { product: key });
   const it = intent(), box = $('#cs');
@@ -38,7 +44,8 @@ export async function handleReturn(key) {
   const p = PRODUCTS[key];
   box.innerHTML = `<div style="font-size:2.4rem">📖</div><h1 style="font-size:2rem">Thank you for your purchase!</h1>
     ${p ? `<p>You bought the <b>${esc(p.name)}</b>${p.note ? ` (${esc(p.note)})` : ''}.</p>` : ''}
-    <p class="muted">Your receipt comes from Stripe. Imani will email your download access to the address you used at checkout.</p>
+    <div class="stack" style="text-align:left">${accessHtml(key)}</div>
+    <p class="muted">Your receipt comes from Stripe.</p>
     <p>Ready to go further? <a href="./#groups">Start an Accountability Circle</a> or <a href="./#cohort">join the Guided Cohort</a>.</p>
     <p><a class="btn gold" href="./">Back to the site</a></p>`;
 }

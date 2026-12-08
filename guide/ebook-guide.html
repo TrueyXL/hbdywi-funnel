@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#66061e;--red:#b2050a;--gold:#f4b618;--cream:#fcf4e8;--ink:#2b0b10;--muted:#7a5a52;--line:#ecdcc4}
+*{box-sizing:border-box}html,body{margin:0}
+body{width:1080px;background:var(--cream);color:var(--ink);font:400 26px/1.45 Inter,Helvetica,sans-serif}
+.page{padding:64px 64px 56px}
+.page+.page{break-before:page}
+header{display:flex;gap:40px;align-items:center;background:linear-gradient(135deg,#3a0208,#8f0410);color:#fbefe2;border-radius:36px;padding:44px 48px;margin-bottom:46px}
+header img{width:170px;border-radius:6px;box-shadow:0 20px 40px -12px rgba(0,0,0,.6)}
+.script{font:400 50px/1 "Great Vibes",cursive;color:var(--gold)}
+h1{font:600 64px/1.02 "Cormorant Garamond",Georgia,serif;margin:6px 0 10px}
+header p{margin:0;color:#f0d9c8;font-size:25px}
+h2{display:flex;align-items:center;gap:18px;font:600 50px/1 "Cormorant Garamond",Georgia,serif;color:var(--wine);margin:0 0 26px}
+h2 .tag{font:700 20px/1 Inter;letter-spacing:.14em;text-transform:uppercase;background:var(--wine);color:#fff;padding:10px 16px;border-radius:99px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.step{background:#fffcf6;border:2px solid var(--line);border-radius:30px;padding:30px 30px 28px;display:flex;flex-direction:column;align-items:center}
+.n{align-self:flex-start;display:flex;gap:14px;align-items:center;font:700 24px Inter;color:var(--wine);margin-bottom:18px}
+.n i{font-style:normal;width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:24px}
+.txt{margin-top:22px;width:100%}.txt b{color:var(--wine)}
+.txt small{display:block;color:var(--muted);font-size:21px;margin-top:6px}
+/* phone mock */
+.ph{width:290px;height:470px;border-radius:44px;background:#111;padding:11px;box-shadow:0 22px 40px -20px rgba(60,4,14,.5);position:relative}
+.sc{width:100%;height:100%;border-radius:34px;overflow:hidden;position:relative;background:#fff;font-size:15px;line-height:1.3;color:#111;display:flex;flex-direction:column}
+.isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:20px;background:#111;z-index:3}
+.bar{height:46px;flex:none}
+.tap{position:absolute;width:62px;height:62px;border-radius:50%;background:transparent;border:4px solid var(--gold);box-shadow:0 0 0 7px rgba(244,182,24,.22);z-index:4}
+.site{background:#1a0709;color:#fbefe2;flex:1;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.site .cv{width:70px;border-radius:3px}
+.gbtn{background:linear-gradient(90deg,#ffe07a,#f4b618);color:#3d0612;font-weight:700;border-radius:99px;padding:10px 12px;width:100%;font-size:14px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:2}
+.alert{position:absolute;left:22px;right:22px;top:150px;background:#f2f2f6;border-radius:16px;z-index:3;text-align:center;overflow:hidden}
+.alert p{margin:0;padding:16px 14px 12px;font-size:14px}.alert .row{display:flex;border-top:1px solid #ccc}
+.alert .row span{flex:1;padding:11px 0;color:#0a64ff;font-size:16px}.alert .row span+span{border-left:1px solid #ccc;font-weight:700}
+.ios{background:#f2f2f6;flex:1;padding:10px 14px}
+.ios h4{margin:6px 0 10px;font:700 24px Inter}
+.file{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:10px}
+.eicon{width:34px;height:44px;border-radius:4px;background:linear-gradient(#b2050a,#66061e);flex:none}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#f2f2f6;border-radius:20px 20px 0 0;padding:14px 12px 20px;z-index:3}
+.apps{display:flex;gap:10px;justify-content:space-between;margin:10px 0}
+.app{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;width:56px}
+.app span{width:52px;height:52px;border-radius:13px;display:block}
+.lib{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.lib img{width:100%;border-radius:3px;box-shadow:0 6px 12px rgba(0,0,0,.25)}
+.lib .gh{aspect-ratio:2/3;border-radius:3px;background:#e2e2e8}
+.tabs{display:flex;justify-content:space-around;border-top:1px solid #ddd;background:#fafafa;padding:8px 0 14px;font-size:11px;color:#888;flex:none}
+.tabs .on{color:#ff7a00;font-weight:700}
+.and{background:#fff;flex:1;padding:12px 14px}
+.dl{position:absolute;left:12px;right:12px;bottom:18px;background:#2b2b2b;color:#fff;border-radius:14px;padding:12px 14px;z-index:3;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.dl b{color:#8ab4f8}
+.menu{position:absolute;right:14px;top:96px;background:#fff;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:3;font-size:14px;width:150px}
+.menu div{padding:12px 14px}.menu .hl{background:#e8f0fe;font-weight:700}
+.note{margin-top:30px;background:#fff;border-left:8px solid var(--gold);border-radius:18px;padding:22px 28px;font-size:23px}
+.note b{color:var(--wine)}
+</style></head><body>
+
+<section class="page">
+<header><img src="cover.jpg" alt=""><div><div class="script">Imani Green</div><h1>Put your eBook<br>on your phone</h1><p>How Bad Do You Want It? · Volume One<br>Takes about one minute. Do it once and it stays in your library.</p></div></header>
+
+<h2><span class="tag">iPhone &amp; iPad</span> Apple Books</h2>
+<div class="grid">
+ <div class="step"><div class="n"><i>1</i>On the site</div>
+  <div class="ph"><div class="sc"><div class="isl"></div><div class="bar" style="background:#1a0709"></div><div class="site">
+   <div style="font-size:30px">🌸</div><b style="font-size:17px">Thank you! You're all set.</b><img class="cv" src="cover.jpg" alt=""><div class="gbtn">Download your Digital Book</div><small style="opacity:.7">then tap Get the eBook</small></div></div>
+   <div class="tap" style="left:200px;top:262px"></div></div>
+  <div class="txt">Tap <b>Download your Digital Book</b>, then <b>Get the eBook</b> on the page that opens.<small>Use Safari for the smoothest steps.</small></div></div>
+
+ <div class="step"><div class="n"><i>2</i>Safari asks</div>
+  <div class="ph"><div class="sc"><div class="isl"></div><div class="bar" style="background:#1a0709"></div><div class="site"></div><div class="dim"></div>
+   <div class="alert"><p>Do you want to download<br><b>“How-Bad-Do-You-Want-It-Vol1.epub”</b>?</p><div class="row"><span>View</span><span>Download</span></div></div></div>
+   <div class="tap" style="left:196px;top:232px"></div></div>
+  <div class="txt">Tap <b>Download</b>.<small>The book is saved to your Downloads folder.</small></div></div>
+
+ <div class="step"><div class="n"><i>3</i>Send it to Books</div>
+  <div class="ph"><div class="sc"><div class="isl"></div><div class="bar" style="background:#f2f2f6"></div><div class="ios"><h4>Downloads</h4>
+   <div class="file"><div class="eicon"></div><div><b>How-Bad-Do-You-Want-It-Vol1</b><br><span style="color:#888">epub · 2 MB</span></div></div></div>
+   <div class="sheet"><b style="font-size:13px">Share</b><div class="apps">
+    <div class="app"><span style="background:#34c759"></span>Messages</div><div class="app"><span style="background:#0a84ff"></span>Mail</div>
+    <div class="app"><span style="background:linear-gradient(#ff9f0a,#ff6b00);outline:3px solid var(--gold);outline-offset:3px"></span><b>Books</b></div><div class="app"><span style="background:#8e8e93"></span>More</div></div></div></div>
+   <div class="tap" style="left:148px;top:368px"></div></div>
+  <div class="txt">Open the <b>Files</b> app → <b>Downloads</b> → tap the book. Tap <b>Share</b> <span style="font-size:22px">⬆︎</span> → <b>Books</b>.<small>In Safari you can also tap the ↓ downloads icon in the address bar.</small></div></div>
+
+ <div class="step"><div class="n"><i>4</i>It's on your shelf</div>
+  <div class="ph"><div class="sc"><div class="isl"></div><div class="bar" style="background:#fff"></div><div class="ios" style="background:#fff"><h4>Library</h4>
+   <div class="lib"><img src="cover.jpg" alt=""><div class="gh"></div></div></div><div class="tabs"><span>Home</span><span class="on">Library</span><span>Search</span></div></div></div>
+  <div class="txt">The book opens in <b>Apple Books</b> and stays in your <b>Library</b>.<small>Adjust text size, add bookmarks and highlights as you go.</small></div></div>
+</div>
+</section>
+
+<section class="page">
+<h2><span class="tag">Android</span> Google Play Books</h2>
+<div class="grid">
+ <div class="step"><div class="n"><i>1</i>Download it</div>
+  <div class="ph"><div class="sc"><div class="bar" style="background:#1a0709;height:30px"></div><div class="site"><img class="cv" src="cover.jpg" alt=""><div class="gbtn">Get the eBook</div></div>
+   <div class="dl"><span>Vol1.epub downloaded</span><b>Open</b></div></div>
+   <div class="tap" style="left:200px;top:160px"></div></div>
+  <div class="txt">Tap <b>Download your Digital Book</b>, then <b>Get the eBook</b>.<small>Chrome saves the file to Downloads.</small></div></div>
+
+ <div class="step"><div class="n"><i>2</i>Open Play Books</div>
+  <div class="ph"><div class="sc"><div class="bar" style="background:#fff;height:30px"></div><div class="and"><h4 style="margin:6px 0 12px;font:700 22px Inter">Library</h4>
+   <div style="display:flex;justify-content:space-between;color:#555;font-size:13px"><span>Books</span><span style="font-size:20px;line-height:1">⋮</span></div>
+   <div class="lib" style="margin-top:12px"><div class="gh"></div><div class="gh"></div></div></div>
+   <div class="menu"><div class="hl">Upload file</div><div>Sort</div><div>Settings</div></div></div>
+   <div class="tap" style="left:226px;top:60px"></div></div>
+  <div class="txt">Open <b>Google Play Books</b> → <b>Library</b> → <b>⋮</b> → <b>Upload file</b>.<small>Free on the Play Store if you don't have it yet.</small></div></div>
+
+ <div class="step"><div class="n"><i>3</i>Pick the book</div>
+  <div class="ph"><div class="sc"><div class="bar" style="background:#fff;height:30px"></div><div class="and"><h4 style="margin:6px 0 12px;font:700 22px Inter">Downloads</h4>
+   <div class="file" style="background:#f1f3f4"><div class="eicon"></div><div><b>How-Bad-Do-You-Want-It-Vol1.epub</b><br><span style="color:#888">2 MB</span></div></div></div></div>
+   <div class="tap" style="left:12px;top:92px"></div></div>
+  <div class="txt">Choose <b>How-Bad-Do-You-Want-It-Vol1.epub</b>.</div></div>
+
+ <div class="step"><div class="n"><i>4</i>Read anywhere</div>
+  <div class="ph"><div class="sc"><div class="bar" style="background:#fff;height:30px"></div><div class="and"><h4 style="margin:6px 0 12px;font:700 22px Inter">Library</h4>
+   <div class="lib"><img src="cover.jpg" alt=""><div class="gh"></div></div></div></div></div>
+  <div class="txt">It's in your <b>Library</b> and syncs to any device signed in to the same Google account.</div></div>
+</div>
+<div class="note"><b>Prefer a computer or Kindle?</b> The same file opens in Apple Books on a Mac, and you can send it to a Kindle with Amazon's <b>Send to Kindle</b>. Lost the file? Download it again any time at <b>trueyxl.github.io/hbdywi-ebook</b>.</div>
+</section>
+</body></html>
