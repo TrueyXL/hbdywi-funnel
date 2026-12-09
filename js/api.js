@@ -1,12 +1,16 @@
 // API client. On Cloudflare Pages it talks to /api/*. On GitHub Pages (or ?demo=1)
 // it runs a self-contained DEMO that simulates the whole funnel in localStorage,
 // so the client can click through every pathway before accounts are connected.
-import { activationDates, visitSlots } from './time.js?v=202612091710';
-import { store, vid, applyTheme, THEMES, $$ } from './common.js?v=202612091710';
+import { activationDates, visitSlots } from './time.js?v=202612091816';
+import { store, vid, applyTheme, THEMES, $$ } from './common.js?v=202612091816';
 
-export const DEMO = /(github\.io|imanigreen\.com)$/.test(location.hostname) || location.protocol === 'file:' || new URLSearchParams(location.search).has('demo');
+export const DEMO = /github\.io$/.test(location.hostname) || location.protocol === 'file:' || new URLSearchParams(location.search).has('demo');
+// imanigreen.com has no /api backend: the few things the pages need (dates, cohort info) are
+// fixed below, and anything a visitor sends goes to Imani's mail script (logged + emailed).
+export const STATIC = !DEMO && /imanigreen\.com$/.test(location.hostname);
 
 export async function api(path, { method = 'GET', body } = {}) {
+  if (STATIC) return live(path.replace(/^\//, ''), method, body);
   if (DEMO) return demo(path.replace(/^\//, ''), method, body);
   const r = await fetch('api/' + path.replace(/^\//, ''), {
     method, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined,
@@ -17,13 +21,13 @@ export async function api(path, { method = 'GET', body } = {}) {
 }
 
 export function track(type, meta = {}) {
-  if (DEMO) return;
+  if (DEMO || STATIC) return; // no analytics backend on imanigreen.com
   const payload = JSON.stringify({ type, path: location.pathname + location.search.replace(/([?&]t=)[^&]+/, '$1…'), ref: document.referrer || new URLSearchParams(location.search).get('utm_source') || '', vid: vid(), meta });
   try { navigator.sendBeacon?.('api/track', new Blob([payload], { type: 'application/json' })) || fetch('api/track', { method: 'POST', body: payload, keepalive: true, headers: { 'content-type': 'application/json' } }); } catch {}
 }
 
 export function amazonHref(format = 'paperback', src = 'site') {
-  if (DEMO) return 'https://www.amazon.com/dp/B0HSSKL9TJ'; // Volume One on Amazon (all formats are on this page)
+  if (DEMO || STATIC) return 'https://www.amazon.com/dp/B0HSSKL9TJ'; // Volume One on Amazon (all formats are on this page)
   const v = vid();
   return `go/amazon?f=${encodeURIComponent(format)}&src=${encodeURIComponent(src)}&vid=${encodeURIComponent(v)}`;
 }
@@ -35,7 +39,7 @@ export function demoBar() {
   const cur = store.get('hb_demo_theme') || 'brand';
   bar.innerHTML = 'Demo preview: sample data only, no real emails, payments or bookings. '
     + '<label>Season look <select id="demo-season">' + Object.entries(THEMES).map(([k, t]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${t.label}</option>`).join('') + '</select></label> · '
-    + '<span class="vsw">Design: <a href="./" class="cur">Hybrid (new)</a> <a href="grace/" class="">Grace</a> <a href="classic/" class="">Classic</a></span> · ' + '<a href="./?gate=1">Replay welcome</a> · '
+    + '<a href="./?gate=1">Replay welcome</a> · '
     + '<a href="https://trueyxl.github.io/hbdywi-feedback/" target="_blank" rel="noopener">Give feedback</a> · <a href="#" id="demo-reset">Reset demo</a>';
   document.body.prepend(bar);
   bar.querySelector('#demo-reset').onclick = (e) => { e.preventDefault(); localStorage.removeItem('hb_demo'); location.reload(); };
@@ -48,7 +52,7 @@ export async function loadSite() {
   try { cfg = await api('config'); } catch { return null; }
   if (cfg?.site?.theme) applyTheme(cfg.site.theme);
   if (cfg?.site?.brand) $$('[data-bind="brand"]').forEach((el) => (el.textContent = cfg.site.brand));
-  import('./ambient.js?v=202612091710').then((m) => m.startAmbient({ density: .6 })).catch(() => {});
+  import('./ambient.js?v=202612091816').then((m) => m.startAmbient({ density: .6 })).catch(() => {});
   return cfg;
 }
 
@@ -80,8 +84,22 @@ function links(g) {
   return { invite_url: `${root()}join?c=${g.code}`, dashboard_url: `${root()}group?t=${g.token}`, booking_url: `${root()}visit?t=${g.token}` };
 }
 
-async function demo(path, method, body = {}) {
-  await new Promise((r) => setTimeout(r, 350));
+// ---------------------------------------------------------------- live (imanigreen.com)
+async function live(path, method, body = {}) {
+  const p = path.split('?')[0];
+  if (p === 'config' || p === 'cohort/status') return demo(path, method, body, true);
+  if (p === 'interest' || p === 'cohort/waitlist') {
+    const { mail } = await import('./shop.js?v=202612091816');
+    const name = [body.first_name, body.last_name].filter(Boolean).join(' ').trim();
+    await mail('lead', { name, email: String(body.email || '').trim(), consent: !!(body.opt_in ?? true), source: p === 'interest' ? 'Amazon buyer follow-up' : 'Cohort waitlist' });
+    return { ok: true };
+  }
+  if (p === 'activation/register') return { ok: true, starts_at: body.session_id }; // Imani is emailed by home.js
+  ERR('This page is not available.', 404);
+}
+
+async function demo(path, method, body = {}, fast = false) {
+  if (!fast) await new Promise((r) => setTimeout(r, 350));
   const [p, q] = path.split('?');
   const qs = new URLSearchParams(q || '');
   const seg = p.split('/');
@@ -96,7 +114,7 @@ async function demo(path, method, body = {}) {
     const monday = (weeks) => { const d = new Date(now.getTime() + weeks * 7 * 86400000); d.setUTCDate(d.getUTCDate() + ((8 - d.getUTCDay()) % 7 || 7)); d.setUTCHours(2, 0, 0, 0); return d; };
     const in5w = monday(4), in9w = monday(10);
     return {
-      site: { author: 'Imani Green', brand: 'How Bad Do You Want It?', updates_list_name: 'How Bad Do You Want It? updates', theme: { preset: store.get('hb_demo_theme') || 'brand' },
+      site: { author: 'Imani Green', brand: 'How Bad Do You Want It?', updates_list_name: 'How Bad Do You Want It? updates', theme: { preset: (DEMO && store.get('hb_demo_theme')) || 'brand' },
         author_photo_url: '', author_bio: '', volumes: ['Volume One'],
         excerpt: { title: 'A taste of Volume One', text: '', pdf_url: '' },
         testimonials: [] },

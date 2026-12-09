@@ -4,7 +4,7 @@
 //   cohort  -> https://imanigreen.com/cohort-success
 //   others  -> https://imanigreen.com/thanks?p=<key>   (ebook | audio | companion | bundle)
 // Those pages mark the purchase on this device and carry on with what the buyer was doing.
-import { store } from './common.js?v=202612091710';
+import { store } from './common.js?v=202612091816';
 
 export const PRODUCTS = {
   cohort:    { name: 'HBDYWI Cohort', price: '$72', url: 'https://buy.stripe.com/fZu14ne1F0Fl64mbvGgMw00' },
@@ -189,30 +189,24 @@ export async function mail(type, data) {
     return true;
   } catch { return false; }
 }
-/** Email the buyer their order (download links etc.) once per product + address. */
-export function emailOrder(key, email = intent().email, name = visitorName()) {
-  if (!email || !PRODUCTS[key]) return Promise.resolve(false);
-  const k = 'hb_mailed_' + key + '_' + String(email).toLowerCase();
-  if (store.get(k)) return Promise.resolve(true);
-  return mail('order', { product: key, email, name, flow: intent().flow || 'buy' }).then((ok) => { if (ok) store.set(k, 1); return ok; });
-}
-/** "We emailed your links" line, or a small form to ask where to send them. */
+/** Order emails now come from Stripe itself: when a payment completes, Stripe tells the mail
+ *  script (webhook) and it emails the address used at checkout. The site no longer sends them,
+ *  so nobody can trigger download emails without paying. Kept so older callers still work. */
+export function emailOrder() { return Promise.resolve(true); }
+/** "Your order email is on its way" + a "Didn't get it?" resend form. */
 export function orderMailBox(key) {
   if (!MAIL_API) return '';
-  const e = intent().email;
-  return `<div class="pw-mail" data-mail="${key}">${e
-    ? `<p class="small center">📧 We also emailed these links to <b>${esc2(e)}</b>. <a href="#" data-mail-change>Wrong address?</a></p>`
-    : ''}<form class="pw-mail-f${e ? ' hidden' : ''}" novalidate><label class="small" for="pw-me"><b>Email me these links</b> so I always have them</label>
-      <div class="pw-mail-row"><input id="pw-me" type="email" placeholder="you@email.com" autocomplete="email" required><button class="btn sm" type="submit">Send</button></div></form></div>`;
+  return `<div class="pw-mail" data-mail="${key}"><p class="small center">📧 Your order email, with all your links, is on its way to the address you used at checkout.</p>
+    <details class="pw-resend"><summary class="small">Didn't get the email?</summary>
+      <form class="pw-mail-f" novalidate><label class="small" for="pw-me-${key}">Enter the email you paid with and we'll send it again. Check Promotions and Spam too.</label>
+      <div class="pw-mail-row"><input id="pw-me-${key}" type="email" placeholder="you@email.com" autocomplete="email" required value="${esc2(intent().email || '')}"><button class="btn sm" type="submit">Resend</button></div></form></details></div>`;
 }
 export function wireOrderMail(root, key) {
   const b = root.querySelector(`[data-mail="${key}"]`); if (!b) return;
-  if (intent().email) emailOrder(key);
-  b.querySelector('[data-mail-change]')?.addEventListener('click', (e) => { e.preventDefault(); b.querySelector('form').classList.remove('hidden'); });
   b.querySelector('form').onsubmit = async (e) => { e.preventDefault(); const i = e.target.querySelector('input');
     if (!i.checkValidity()) { i.focus(); return; }
-    setIntent({ ...intent(), email: i.value.trim() }); await emailOrder(key, i.value.trim());
-    b.innerHTML = `<p class="small center">📧 Sent to <b>${esc2(i.value.trim())}</b>. Check your inbox (and Promotions).</p>`; };
+    await mail('resend', { email: i.value.trim() });
+    b.querySelector('details').innerHTML = `<p class="small center">✓ If there's an order for <b>${esc2(i.value.trim())}</b>, we've sent it again. It can take a minute. Still nothing? Email <a href="mailto:${INBOX}">${INBOX}</a>.</p>`; };
 }
 
 // Every circle registration / join is emailed to the inbox (mail script, or FormSubmit). Throws on failure.
