@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rrTQz7GSht+7Py0QRHvhs/YWhILjvkQaxmsNxrzULdk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; frame-src 'self' https:; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pH/6u7GAQP5yc8+jCcPmXFpn/kGo6VPZclkMdJ+UWyQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co https://script.google.com https://script.googleusercontent.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; frame-src 'self' https:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start an Accountability Circle · How Bad Do You Want It?</title>
@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#66061e">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=202612081733">
+<link rel="stylesheet" href="css/site.css?v=202612091640">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235a0a22'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='17' fill='%23e8c27a'%3EIG%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -53,15 +53,15 @@
 </div></main>
 <footer class="foot"><div class="wrap"><span>© Imani Green · <span data-bind="brand">How Bad Do You Want It?</span></span><span><a href="privacy">Privacy</a></span></div></footer>
 <script type="module">
-import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, esc, formData, busy, say, params, header, BLOOM_SVG } from './js/common.js?v=202612081733';
-import { api, track, demoBar, DEMO, amazonHref, loadSite } from './js/api.js?v=202612081733';
+import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, esc, formData, busy, say, params, header, BLOOM_SVG } from './js/common.js?v=202612091640';
+import { api, track, demoBar, DEMO, amazonHref, loadSite } from './js/api.js?v=202612091640';
 demoBar(); header(); $$('[data-bloom]').forEach((el) => (el.outerHTML = BLOOM_SVG)); loadSite();
 
 const TZS = ['America/Los_Angeles','America/Denver','America/Phoenix','America/Chicago','America/New_York','America/Toronto','America/Halifax','America/Anchorage','Pacific/Honolulu','Europe/London','Europe/Paris','Africa/Lagos','Africa/Johannesburg','Asia/Dubai','Asia/Kolkata','Asia/Singapore','Australia/Sydney'];
 function fillTz(sel, current) { const v = current || viewerTz(); const list = TZS.includes(v) ? TZS : [v, ...TZS];
   sel.innerHTML = list.map((t) => `<option value="${t}" ${t === v ? 'selected' : ''}>${t.replace(/_/g, ' ')} (${tzName(t)})</option>`).join(''); }
 
-import { hasDigital, productCards, checkout, emailImani, DIGITAL } from './js/shop.js?v=202612081733';
+import { hasDigital, productCards, checkout, emailImani, DIGITAL, mail, MAIL_API, paid } from './js/shop.js?v=202612091640';
 fillTz($('#g-tz'));
 track('page_view');
 
@@ -89,7 +89,11 @@ $('#g-form').addEventListener('submit', async (e) => {
   const leader = [d.first_name, d.last_name].filter(Boolean).join(' ').trim();
   const invite = `${location.origin}/join?ref=${id}&circle=${encodeURIComponent(d.group_name.trim())}&leader=${encodeURIComponent(d.first_name.trim())}`;
   try {
-    if (!d.website) await emailImani(`New Accountability Circle: ${d.group_name.trim()} (${id})`, {
+    const bought = paid(), product = bought.includes('bundle') ? 'bundle' : DIGITAL.find((k) => bought.includes(k)) || 'bundle';
+    if (!d.website && MAIL_API) await mail('circle', { first: d.first_name.trim(), last: (d.last_name || '').trim(), email: d.email.trim(), circle: d.group_name.trim(), ref: id, product,
+      fields: { Goal: d.goal || '', Dates: [d.start_date, d.end_date].filter(Boolean).join(' to '), Meets: [d.meeting_day, d.meeting_time, d.frequency].filter(Boolean).join(' · '),
+        'Time zone': d.timezone || '', 'Estimated size': d.est_size || '', 'Wants updates': d.opt_in ? 'Yes' : 'No' } });
+    else if (!d.website) await emailImani(`New Accountability Circle: ${d.group_name.trim()} (${id})`, {
       'Circle': d.group_name.trim(), 'Circle ID': id, Leader: leader, Email: d.email.trim(), Goal: d.goal || '',
       Dates: [d.start_date, d.end_date].filter(Boolean).join(' to '), Meets: [d.meeting_day, d.meeting_time, d.frequency].filter(Boolean).join(' · '),
       'Time zone': d.timezone || '', 'Estimated size': d.est_size || '', 'Wants updates': d.opt_in ? 'Yes' : 'No', 'Invite link': invite });
@@ -105,7 +109,7 @@ $('#g-form').addEventListener('submit', async (e) => {
       <button class="btn sm ghost hidden" type="button" id="share">Share…</button>
     </div>
     <p class="muted">Imani has your circle (ID <b>${id}</b>). When <b>5 qualified members</b> have joined, she'll email <b>${esc(d.email)}</b> to book your free virtual author visit.</p>
-    <p class="muted">Watch for your <b>Leader Welcome Pack</b> by email: it has your login for <b>leaders.imanigreen.com</b>, where you can see who joined and bought through your link.</p>
+    <p class="muted">Check your email (<b>${esc(d.email)}</b>) for your <b>order + Leader Welcome Pack</b>: your downloads, your personal thank-you page, and your login for <b>leaders.imanigreen.com</b>, where you can see who joined and bought through your link.</p>
     <p class="small muted">Save your invite link: copy it into your notes now.</p>`;
   $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(invite); } catch { $('#inv').select(); document.execCommand('copy'); } $('#copy').textContent = 'Copied ✓'; track('invite_copied'); };
   if (navigator.share) { const sh = $('#share'); sh.classList.remove('hidden'); sh.onclick = () => navigator.share({ title: d.group_name, text: 'Join our Accountability Circle', url: invite }).then(() => track('invite_shared')).catch(() => {}); }

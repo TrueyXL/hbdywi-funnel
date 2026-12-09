@@ -4,7 +4,7 @@
 //   cohort  -> https://imanigreen.com/cohort-success
 //   others  -> https://imanigreen.com/thanks?p=<key>   (ebook | audio | companion | bundle)
 // Those pages mark the purchase on this device and carry on with what the buyer was doing.
-import { store } from './common.js?v=202612081733';
+import { store } from './common.js?v=202612091640';
 
 export const PRODUCTS = {
   cohort:    { name: 'HBDYWI Cohort', price: '$72', url: 'https://buy.stripe.com/fZu14ne1F0Fl64mbvGgMw00' },
@@ -111,7 +111,9 @@ function doneView(key) {
     <h3 id="pw-h">Thank you! You're all set.</h3>
     <p class="muted">Your <b>${esc2(p.name)}</b> is ready. Your receipt comes from Stripe.</p></div>
     <div class="stack">${accessHtml(key)}</div>
+    ${orderMailBox(key)}
     <p class="small center" style="margin-top:16px">Ready to go further? <a href="#groups" data-pw-close>Start an Accountability Circle</a> or <a href="#cohort" data-pw-close>join the Guided Cohort</a>.</p>`);
+  wireOrderMail(pw, key);
 }
 
 function stripeUrl(key) {
@@ -136,7 +138,7 @@ function onPaid(key) {
   const it = intent();
   setIntent({ ...it, popup: false });
   // Circle / cohort flows keep going on their own pages, exactly as after a redirect.
-  if (it.flow && it.flow !== 'buy') { location.href = RETURN(key); return; }
+  if (it.flow && it.flow !== 'buy') { if (it.flow !== 'start') emailOrder(key); location.href = RETURN(key); return; }
   doneView(key);
 }
 bc?.addEventListener('message', (e) => { if (e.data?.paid && cur) { bc.postMessage({ ack: e.data.paid }); onPaid(e.data.paid); } });
@@ -171,15 +173,58 @@ export function productCards(keys = DIGITAL, cta = 'Buy') {
       <button type="button" class="btn ${k === 'bundle' ? 'gold' : 'ghost'} sm" data-buy="${k}">${cta}</button></div>`; }).join('')}</div>`;
 }
 
-// Every circle registration / join is emailed to Imani (FormSubmit). Throws on failure.
-export const INBOX = 'sheryl.imani@gmail.com';
+// ---------- email ----------
+// MAIL_API = the "Imani Green Website Mail" Google Apps Script (runs as imanigreen.info@gmail.com).
+// It logs everything to the Google Sheet, emails customers their order / leader pack, runs the
+// follow-up emails, and tells imanigreen.info about each event. Empty = fall back to FormSubmit.
+export const MAIL_API = 'https://script.google.com/macros/s/AKfycbyKTVrl9mZz0Q4aVdZZynKaok6oX31zFuGtHAiOkb7nzu_hgPlsljbuCs31DHTmAXLd/exec';
+export const INBOX = 'imanigreen.info@gmail.com';
+const visitorName = () => { const g = store.get('hb_gate') || {}; return g.name || ''; };
+/** Send an event to the mail script. Never throws (the page carries on either way). */
+export async function mail(type, data) {
+  if (!MAIL_API) return false;
+  try {
+    await fetch(MAIL_API, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ type, ref: leaderRef(), page: location.pathname, ...data }) });
+    return true;
+  } catch { return false; }
+}
+/** Email the buyer their order (download links etc.) once per product + address. */
+export function emailOrder(key, email = intent().email, name = visitorName()) {
+  if (!email || !PRODUCTS[key]) return Promise.resolve(false);
+  const k = 'hb_mailed_' + key + '_' + String(email).toLowerCase();
+  if (store.get(k)) return Promise.resolve(true);
+  return mail('order', { product: key, email, name, flow: intent().flow || 'buy' }).then((ok) => { if (ok) store.set(k, 1); return ok; });
+}
+/** "We emailed your links" line, or a small form to ask where to send them. */
+export function orderMailBox(key) {
+  if (!MAIL_API) return '';
+  const e = intent().email;
+  return `<div class="pw-mail" data-mail="${key}">${e
+    ? `<p class="small center">📧 We also emailed these links to <b>${esc2(e)}</b>. <a href="#" data-mail-change>Wrong address?</a></p>`
+    : ''}<form class="pw-mail-f${e ? ' hidden' : ''}" novalidate><label class="small" for="pw-me"><b>Email me these links</b> so I always have them</label>
+      <div class="pw-mail-row"><input id="pw-me" type="email" placeholder="you@email.com" autocomplete="email" required><button class="btn sm" type="submit">Send</button></div></form></div>`;
+}
+export function wireOrderMail(root, key) {
+  const b = root.querySelector(`[data-mail="${key}"]`); if (!b) return;
+  if (intent().email) emailOrder(key);
+  b.querySelector('[data-mail-change]')?.addEventListener('click', (e) => { e.preventDefault(); b.querySelector('form').classList.remove('hidden'); });
+  b.querySelector('form').onsubmit = async (e) => { e.preventDefault(); const i = e.target.querySelector('input');
+    if (!i.checkValidity()) { i.focus(); return; }
+    setIntent({ ...intent(), email: i.value.trim() }); await emailOrder(key, i.value.trim());
+    b.innerHTML = `<p class="small center">📧 Sent to <b>${esc2(i.value.trim())}</b>. Check your inbox (and Promotions).</p>`; };
+}
+
+// Every circle registration / join is emailed to the inbox (mail script, or FormSubmit). Throws on failure.
 export async function emailImani(subject, fields) {
+  const extra = {
+    'Leader circle code (ref)': leaderRef() || 'None',
+    'Digital purchases on this device': paid().filter((k) => DIGITAL.includes(k)).map((k) => PRODUCTS[k].name).join(', ') || 'None recorded',
+    When: new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles', timeZoneName: 'short' }) };
+  if (MAIL_API) { if (!(await mail('notify', { subject, fields: { ...fields, ...extra } }))) throw new Error('Sorry, that did not go through. Please try again in a minute.'); return; }
   const res = await fetch('https://formsubmit.co/ajax/' + INBOX, {
     method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ _subject: subject, _template: 'table', _captcha: 'false', ...fields,
-      'Leader circle code (ref)': leaderRef() || 'None',
-      'Digital purchases on this device': paid().filter((k) => DIGITAL.includes(k)).map((k) => PRODUCTS[k].name).join(', ') || 'None recorded',
-      When: new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles', timeZoneName: 'short' }) }),
+    body: JSON.stringify({ _subject: subject, _template: 'table', _captcha: 'false', ...fields, ...extra }),
   });
   const j = await res.json().catch(() => ({}));
   if (!res.ok || String(j.success) === 'false') throw new Error('Sorry, that did not go through. Please try again in a minute.');

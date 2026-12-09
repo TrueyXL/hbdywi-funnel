@@ -4,8 +4,8 @@
 // sunrise and opens the site. Answers stay on this device (localStorage), so a
 // returning visitor goes straight in. Only the multiple-choice answers are
 // counted anonymously for Imani's analytics.
-import { esc, store } from './common.js?v=202612081733';
-import { emailImani, intent, setIntent, leaderRef } from './shop.js?v=202612081733';
+import { esc, store } from './common.js?v=202612091640';
+import { emailImani, intent, setIntent, leaderRef, mail, MAIL_API } from './shop.js?v=202612091640';
 
 // Name + email are asked for even when someone skips the questions, so Imani can follow up.
 const LEAD_SENT = 'hb_lead_sent';
@@ -218,6 +218,12 @@ function sendLead(d) {
   if (!intent().email) setIntent({ ...intent(), email: d.email });
   if (store.get(LEAD_SENT) === d.email) return;
   const lab = (list, v) => (list.find(([k]) => k === v) || [, ''])[1];
+  if (MAIL_API) {
+    mail('lead', { name: d.name || '', email: d.email, consent: true, source: d.how === 'complete' ? 'Welcome questions (answered all)' : 'Welcome screen (skipped questions)',
+      answers: { it: d.it || '', waiting: lab(WAITING, d.waiting), blocker: lab(BLOCKERS, d.blocker), fire: d.how === 'complete' ? String(d.fire) : '', rec: d.blocker ? recommend(d).title : '' } })
+      .then((ok) => ok && store.set(LEAD_SENT, d.email));
+    return;
+  }
   emailImani(`New website visitor: ${d.name || d.email}`, {
     Name: d.name || '', Email: d.email,
     'Welcome questions': d.how === 'complete' ? 'Answered all' : 'Skipped',

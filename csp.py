@@ -8,7 +8,7 @@ for p in sorted(root.rglob('*.html')):
     hashes = ["'sha256-%s'" % base64.b64encode(hashlib.sha256(b.encode()).digest()).decode()
               for b in re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', s, re.S)]
     csp = ("default-src 'self'; script-src 'self' %s; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-           "font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; "
+           "font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co https://script.google.com https://script.googleusercontent.com; "
            "form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; frame-src 'self' https:; "
            "upgrade-insecure-requests") % ' '.join(hashes)
     tags = ('<meta http-equiv="Content-Security-Policy" content="%s">\n'

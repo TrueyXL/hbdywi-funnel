@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-psc5NXbIVWtmW2SMBwOjeTtFUthovbPMgsO/Fardmds='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; frame-src 'self' https:; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hs472Sm3ZbqUqbzN+Ep2S2x28ysMP8ZX9TqQpPZyXxM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co https://script.google.com https://script.googleusercontent.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; frame-src 'self' https:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#66061e">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=202612081733">
+<link rel="stylesheet" href="css/site.css?v=202612091640">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2366061e'/%3E%3Cpath d='M7 21c6-4 12-5 18-4' stroke='%23f4b618' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ctext x='16' y='17' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-style='italic' font-size='12' fill='%23f4b618'%3EIT%3F%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -23,8 +23,8 @@
 </div></main>
 <footer class="foot"><div class="wrap"><span>© Imani Green · <span data-bind="brand">How Bad Do You Want It?</span></span><span><a href="privacy">Privacy</a></span></div></footer>
 <script type="module">
-import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, esc, formData, busy, say, params, header, BLOOM_SVG } from './js/common.js?v=202612081733';
-import { api, track, demoBar, DEMO, amazonHref, loadSite } from './js/api.js?v=202612081733';
+import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, esc, formData, busy, say, params, header, BLOOM_SVG } from './js/common.js?v=202612091640';
+import { api, track, demoBar, DEMO, amazonHref, loadSite } from './js/api.js?v=202612091640';
 demoBar(); header(); $$('[data-bloom]').forEach((el) => (el.outerHTML = BLOOM_SVG)); loadSite();
 
 const t = params.get('t');
