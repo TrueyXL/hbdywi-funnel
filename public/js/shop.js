@@ -4,7 +4,7 @@
 //   cohort  -> https://imanigreen.com/cohort-success
 //   others  -> https://imanigreen.com/thanks?p=<key>   (ebook | audio | companion | bundle)
 // Those pages mark the purchase on this device and carry on with what the buyer was doing.
-import { store } from './common.js?v=202612091640';
+import { store } from './common.js?v=202612091710';
 
 export const PRODUCTS = {
   cohort:    { name: 'HBDYWI Cohort', price: '$72', url: 'https://buy.stripe.com/fZu14ne1F0Fl64mbvGgMw00' },
@@ -40,14 +40,14 @@ export const ACCESS = {
   ebook: { label: 'Download your Digital Book', url: 'https://trueyxl.github.io/hbdywi-ebook/', hint: 'EPUB for Apple Books, Google Play Books and most reading apps.',
            guide: { label: 'How to add it to Apple Books or Google Play Books', png: 'files/add-ebook-to-your-phone.png', pdf: 'files/add-ebook-to-your-phone.pdf' } },
   companion: { label: 'Open your Digital Companion', url: 'https://companion.imanigreen.com/?code=HBD-WB9E-945A', hint: 'Your 24-day workbook. Add it to your home screen to use it like an app.' },
-  audio: { label: null, hint: 'Imani emails your audiobook access to the address you used at checkout.' },
+  audio: { label: null, hint: 'Still being recorded: it’s included in your order and will be emailed to you as soon as it’s ready. Thank you for your patience!' },
 };
 const UNLOCKS = { ebook: ['ebook'], audio: ['audio'], companion: ['companion'], bundle: ['ebook', 'audio', 'companion'], cohort: ['companion'] };
 const INCLUDES = {
   ebook: ['The full Volume One, 24 days', 'Read on phone, tablet or e-reader', 'Instant download after payment'],
-  audio: ['Volume One, read aloud', 'Listen anywhere', 'Access emailed by Imani'],
+  audio: ['Volume One, read aloud', 'Listen anywhere', 'Still being recorded: emailed to you as soon as it’s ready'],
   companion: ['24-day guided workbook app', 'MOVE log, prayer team, victory journal', 'Opens right after payment'],
-  bundle: ['Digital Book (instant download)', 'Audiobook (access emailed by Imani)', 'Digital Companion app (opens right away)'],
+  bundle: ['Digital Book (instant download)', 'Audiobook (still being recorded, emailed when ready)', 'Digital Companion app (opens right away)'],
   cohort: ['Live weekly sessions with Imani on Zoom', 'A community of readers on the same journey', 'Digital Companion included free'],
 };
 
