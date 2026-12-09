@@ -640,3 +640,20 @@ html.pw-lock { overflow: hidden; }
 .g-skip.in { display: inline-block; margin: 0; text-decoration: none; font-size: .85rem; }
 .pw-mail{margin-top:14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--gold,#f4b618) 12%,transparent)}.pw-mail p{margin:0}
 .pw-mail-f{display:grid;gap:6px}.pw-mail-row{display:flex;gap:8px}.pw-mail-row input{flex:1;min-width:0}
+
+/* Bundle as the main digital choice (2026-12-09) */
+.bundle-hero { position: relative; padding: 22px 22px 20px; border: 2px solid var(--gold); border-radius: 18px; background: var(--card); margin: 6px 0 10px; }
+.bh-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.bh-top > div { display: flex; flex-direction: column; gap: 2px; }
+.bh-name { font-size: 1.12rem; }
+.bh-price { font: 700 1.6rem/1 var(--serif); color: var(--forest); white-space: nowrap; }
+.bh-list { list-style: none; padding: 0; margin: 14px 0 16px; display: grid; gap: 7px; }
+.bh-list li { padding-left: 26px; position: relative; }
+.bh-list li::before { content: '✓'; position: absolute; left: 0; color: var(--gold); font-weight: 800; }
+.bh-btn { width: 100%; justify-content: center; }
+.bh-single { margin: 4px 0 8px; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-weight: 600; }
+
+.pw-resend { margin-top: 6px; text-align: center; }
+.pw-resend summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; display: inline-block; }
+.pw-resend form { margin-top: 10px; text-align: left; }

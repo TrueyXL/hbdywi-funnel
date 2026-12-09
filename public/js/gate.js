@@ -4,8 +4,8 @@
 // sunrise and opens the site. Answers stay on this device (localStorage), so a
 // returning visitor goes straight in. Only the multiple-choice answers are
 // counted anonymously for Imani's analytics.
-import { esc, store } from './common.js?v=202612091710';
-import { emailImani, intent, setIntent, leaderRef, mail, MAIL_API } from './shop.js?v=202612091710';
+import { esc, store } from './common.js?v=202612091816';
+import { emailImani, intent, setIntent, leaderRef, mail, MAIL_API } from './shop.js?v=202612091816';
 
 // Name + email are asked for even when someone skips the questions, so Imani can follow up.
 const LEAD_SENT = 'hb_lead_sent';
