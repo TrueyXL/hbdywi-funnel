@@ -638,3 +638,5 @@ html.pw-lock { overflow: hidden; }
 .g-skip { display: block; margin: 14px auto 0; background: none; border: 0; color: rgba(255, 247, 236, .62); font: 500 .9rem var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 8px; }
 .g-skip:hover { color: #fff; }
 .g-skip.in { display: inline-block; margin: 0; text-decoration: none; font-size: .85rem; }
+.pw-mail{margin-top:14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--gold,#f4b618) 12%,transparent)}.pw-mail p{margin:0}
+.pw-mail-f{display:grid;gap:6px}.pw-mail-row{display:flex;gap:8px}.pw-mail-row input{flex:1;min-width:0}

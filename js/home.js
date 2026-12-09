@@ -1,8 +1,8 @@
-import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, money, esc, formData, busy, say, store, header, applyTheme, BLOOM_SVG } from './common.js?v=202612081733';
-import { api, track, amazonHref, demoBar, DEMO } from './api.js?v=202612081733';
-import { checkout, setIntent, ZOOM } from './shop.js?v=202612081733';
-import { runGate, recommend, firePhrase, WAITING, BLOCKERS } from './gate.js?v=202612081733';
-import { initMotion, playHero } from './motion.js?v=202612081733';
+import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, money, esc, formData, busy, say, store, header, applyTheme, BLOOM_SVG } from './common.js?v=202612091640';
+import { api, track, amazonHref, demoBar, DEMO } from './api.js?v=202612091640';
+import { checkout, setIntent, ZOOM, mail, MAIL_API, INBOX } from './shop.js?v=202612091640';
+import { runGate, recommend, firePhrase, WAITING, BLOCKERS } from './gate.js?v=202612091640';
+import { initMotion, playHero } from './motion.js?v=202612091640';
 
 demoBar();
 header();
@@ -86,10 +86,12 @@ $('#act-form').addEventListener('submit', async (e) => {
 });
 
 // Every activation signup is emailed to Imani (FormSubmit, same service as the feedback form).
-const SIGNUP_INBOX = 'sheryl.imani@gmail.com';
+const SIGNUP_INBOX = INBOX;
 async function notifyImani(d, s) {
   const when = (zone) => fmt(s.starts_at, zone, { weekday: 'long', month: 'long', timeZoneName: 'short' });
   const name = [d.first_name, d.last_name].filter(Boolean).map((x) => x.trim()).join(' ');
+  if (MAIL_API) { await mail('lead', { name, email: d.email.trim(), consent: !!d.opt_in, source: 'Free Activation signup',
+    fields: { Session: when('America/Los_Angeles'), 'Their local time': `${when(tz)} (${tz})` } }); return; }
   await sendToImani(`New Activation signup: ${name}`, {
     Name: name, Email: d.email.trim(), Session: when('America/Los_Angeles'), 'Their local time': `${when(tz)} (${tz})`,
     'Wants updates': d.opt_in ? 'Yes' : 'No',
