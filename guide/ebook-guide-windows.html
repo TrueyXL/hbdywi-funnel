@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#66061e;--red:#b2050a;--gold:#f4b618;--cream:#fcf4e8;--ink:#2b0b10;--muted:#7a5a52;--line:#ecdcc4}
+*{box-sizing:border-box}html,body{margin:0}
+body{width:1080px;background:var(--cream);color:var(--ink);font:400 26px/1.45 Inter,Helvetica,sans-serif}
+.page{padding:64px 64px 56px}
+.page+.page{break-before:page}
+header{display:flex;gap:40px;align-items:center;background:linear-gradient(135deg,#3a0208,#8f0410);color:#fbefe2;border-radius:36px;padding:44px 48px;margin-bottom:46px}
+header img{width:170px;border-radius:6px;box-shadow:0 20px 40px -12px rgba(0,0,0,.6)}
+.script{font:400 50px/1 "Great Vibes",cursive;color:var(--gold)}
+h1{font:600 64px/1.02 "Cormorant Garamond",Georgia,serif;margin:6px 0 10px}
+header p{margin:0;color:#f0d9c8;font-size:25px}
+h2{display:flex;align-items:center;gap:18px;font:600 50px/1 "Cormorant Garamond",Georgia,serif;color:var(--wine);margin:0 0 12px}
+h2 .tag{font:700 20px/1 Inter;letter-spacing:.14em;text-transform:uppercase;background:var(--wine);color:#fff;padding:10px 16px;border-radius:99px}
+.lead{margin:0 0 26px;color:var(--muted);font-size:23px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.step{background:#fffcf6;border:2px solid var(--line);border-radius:30px;padding:30px 30px 28px;display:flex;flex-direction:column;align-items:center}
+.n{align-self:flex-start;display:flex;gap:14px;align-items:center;font:700 24px Inter;color:var(--wine);margin-bottom:18px}
+.n i{font-style:normal;width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:24px}
+.txt{margin-top:22px;width:100%}.txt b{color:var(--wine)}
+.txt small{display:block;color:var(--muted);font-size:21px;margin-top:6px}
+/* laptop mock */
+.lap{width:400px;position:relative}
+.lid{background:#1b1b1f;border-radius:16px 16px 4px 4px;padding:10px 10px 12px}
+.scr{height:236px;background:#fff;border-radius:4px;overflow:hidden;position:relative;font-size:12px;line-height:1.3;color:#111;display:flex;flex-direction:column}
+.base{height:14px;margin:0 -22px;background:linear-gradient(#cfcfd4,#9c9ca3);border-radius:2px 2px 14px 14px}
+.base::after{content:"";display:block;width:70px;height:5px;margin:0 auto;background:#8a8a90;border-radius:0 0 6px 6px}
+.chrome{flex:none;background:#eef0f3;border-bottom:1px solid #d6d8dc;padding:6px 8px;display:flex;gap:6px;align-items:center}
+.url{flex:1;background:#fff;border-radius:99px;padding:3px 10px;font-size:10.5px;color:#444;white-space:nowrap;overflow:hidden}
+.dots{display:flex;gap:4px}.dots span{width:7px;height:7px;border-radius:50%;background:#c4c6cb}
+.task{flex:none;height:22px;background:#e8ecf3;border-top:1px solid #d3d8e0;display:flex;justify-content:center;gap:8px;align-items:center}
+.task span{width:12px;height:12px;border-radius:3px;background:#2f6fde}.task span:nth-child(2){background:#f2b200}.task span:nth-child(3){background:#1e9e5a}
+.site{background:#1a0709;color:#fbefe2;flex:1;padding:10px 14px;display:flex;gap:14px;align-items:center}
+.site .cv{width:62px;border-radius:3px}
+.gbtn{background:linear-gradient(90deg,#ffe07a,#f4b618);color:#3d0612;font-weight:700;border-radius:99px;padding:8px 12px;font-size:11.5px;display:inline-block;margin-top:6px}
+.dlpop{position:absolute;right:8px;top:34px;width:168px;background:#fff;border-radius:8px;box-shadow:0 8px 22px rgba(0,0,0,.3);padding:9px 10px;font-size:10.5px;z-index:3}
+.file{display:flex;gap:8px;align-items:center;background:#f4f5f7;border-radius:8px;padding:7px}
+.eicon{width:22px;height:29px;border-radius:3px;background:linear-gradient(#b2050a,#66061e);flex:none}
+.tap{position:absolute;width:50px;height:50px;border-radius:50%;border:4px solid var(--gold);box-shadow:0 0 0 7px rgba(244,182,24,.22);z-index:5}
+.pb{flex:1;display:flex;background:#fff}
+.side{width:92px;border-right:1px solid #e4e4e8;padding:10px 8px;font-size:10.5px;color:#555;display:flex;flex-direction:column;gap:8px}
+.side .on{color:#1a73e8;font-weight:700}
+.main{flex:1;padding:10px 12px;position:relative}
+.main h4{margin:0 0 8px;font:700 15px Inter}
+.up{position:absolute;right:12px;top:8px;background:#1a73e8;color:#fff;border-radius:6px;padding:5px 9px;font-size:10.5px;font-weight:700}
+.shelf{display:flex;gap:10px}.shelf img{width:58px;border-radius:2px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.gh{width:58px;aspect-ratio:2/3;border-radius:2px;background:#e4e4ea}
+.dlg{position:absolute;left:40px;right:40px;top:30px;bottom:34px;background:#fff;border:1px solid #cfd3da;border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:3;display:flex;flex-direction:column}
+.dlg .t{padding:7px 10px;border-bottom:1px solid #e6e8ec;font-weight:700;font-size:11px}
+.dlg .b{flex:1;display:flex}.dlg .f{width:78px;border-right:1px solid #eee;padding:8px;font-size:10px;color:#555;display:flex;flex-direction:column;gap:6px}
+.dlg .f .on{background:#e5effd;border-radius:4px;padding:2px 4px;color:#111;font-weight:700}
+.dlg .r{flex:1;padding:8px}
+.dlg .ft{padding:7px 10px;display:flex;justify-content:flex-end;gap:6px;border-top:1px solid #eee}
+.dlg .ft span{padding:4px 12px;border-radius:4px;border:1px solid #ccc;font-size:10.5px}.dlg .ft .p{background:#1a73e8;border-color:#1a73e8;color:#fff;font-weight:700}
+.reader{flex:1;display:flex;background:#fbf8f2}
+.pagex{flex:1;padding:16px 22px;font:13px/1.5 Georgia,serif;color:#2b2b2b}
+.pagex b{font:600 17px Georgia,serif;display:block;margin-bottom:6px;color:#66061e}
+.note{margin-top:30px;background:#fff;border-left:8px solid var(--gold);border-radius:18px;padding:22px 28px;font-size:23px}
+.note b{color:var(--wine)}
+.alt{margin-top:34px;background:#fffcf6;border:2px solid var(--line);border-radius:30px;padding:30px 34px}
+.alt h3{margin:0 0 10px;font:600 40px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--wine)}
+.alt ol{margin:0;padding-left:1.2em}.alt li{margin:0 0 8px}.alt b{color:var(--wine)}
+.alt small{display:block;color:var(--muted);font-size:21px;margin-top:6px}
+</style></head><body>
+
+<section class="page">
+<header><img src="cover.jpg" alt=""><div><div class="script">Imani Green</div><h1>Read your eBook<br>on a Windows computer</h1><p>How Bad Do You Want It? · Volume One<br>Takes about two minutes. Nothing to install, and it syncs to your phone.</p></div></header>
+
+<h2><span class="tag">Windows</span> Google Play Books</h2>
+<p class="lead">Works in Edge or Chrome on any Windows PC or laptop. You only need a free Google (Gmail) account.</p>
+<div class="grid">
+ <div class="step"><div class="n"><i>1</i>Download the book</div>
+  <div class="lap"><div class="lid"><div class="scr">
+   <div class="chrome"><div class="dots"><span></span><span></span><span></span></div><div class="url">trueyxl.github.io/hbdywi-ebook</div><span style="font-size:13px">⤓</span></div>
+   <div class="site"><img class="cv" src="cover.jpg" alt=""><div><b style="font-size:14px">How Bad Do You Want It?</b><br><span style="opacity:.75;font-size:10.5px">Volume One · Imani Green</span><br><span class="gbtn">⤓ Get the eBook</span></div></div>
+   <div class="dlpop"><b>Downloads</b><div class="file" style="margin-top:6px"><div class="eicon"></div><div><b>How-Bad-Do-You-Want-It-Vol1.epub</b><br><span style="color:#888">2 MB · Done</span></div></div></div>
+   <div class="task"><span></span><span></span><span></span></div></div></div><div class="base"></div>
+   <div class="tap" style="left:130px;top:128px"></div></div>
+  <div class="txt">Open your download link and click <b>Get the eBook</b>.<small>The file goes to your <b>Downloads</b> folder.</small></div></div>
+
+ <div class="step"><div class="n"><i>2</i>Open Play Books</div>
+  <div class="lap"><div class="lid"><div class="scr">
+   <div class="chrome"><div class="dots"><span></span><span></span><span></span></div><div class="url">play.google.com/books</div></div>
+   <div class="pb"><div class="side"><span>Shop</span><span class="on">Your books</span><span>Shelves</span></div>
+    <div class="main"><h4>Your books</h4><div class="up">⤒ Upload files</div><div class="shelf"><div class="gh"></div><div class="gh"></div><div class="gh"></div></div></div></div>
+   <div class="task"><span></span><span></span><span></span></div></div></div><div class="base"></div>
+   <div class="tap" style="left:318px;top:46px"></div></div>
+  <div class="txt">Go to <b>play.google.com/books</b>, sign in, then click <b>Upload files</b>.<small>Under “Your books” (Library) at the top right.</small></div></div>
+
+ <div class="step"><div class="n"><i>3</i>Pick the book</div>
+  <div class="lap"><div class="lid"><div class="scr">
+   <div class="chrome"><div class="dots"><span></span><span></span><span></span></div><div class="url">play.google.com/books</div></div>
+   <div class="pb"><div class="side"></div><div class="main"></div></div>
+   <div class="dlg"><div class="t">Open</div><div class="b"><div class="f"><span>Desktop</span><span class="on">Downloads</span><span>Documents</span></div>
+    <div class="r"><div class="file"><div class="eicon"></div><div><b>How-Bad-Do-You-Want-It-Vol1.epub</b></div></div></div></div>
+    <div class="ft"><span>Cancel</span><span class="p">Open</span></div></div>
+   <div class="task"><span></span><span></span><span></span></div></div></div><div class="base"></div>
+   <div class="tap" style="left:302px;top:186px"></div></div>
+  <div class="txt">Click <b>Browse</b> → <b>Downloads</b> → <b>How-Bad-Do-You-Want-It-Vol1.epub</b> → <b>Open</b>.<small>Or drag the file straight onto the upload window.</small></div></div>
+
+ <div class="step"><div class="n"><i>4</i>Read it anywhere</div>
+  <div class="lap"><div class="lid"><div class="scr">
+   <div class="chrome"><div class="dots"><span></span><span></span><span></span></div><div class="url">play.google.com/books/reader</div></div>
+   <div class="reader"><div class="pagex"><b>The Work Starts Here</b>This is your starting point. A 24-day journey designed to help you move beyond good intentions,</div><div class="pagex" style="border-left:1px solid #eee">confront what's keeping you stuck, and take the first real steps toward the vision God has placed in you…</div></div>
+   <div class="task"><span></span><span></span><span></span></div></div></div><div class="base"></div></div>
+  <div class="txt">Click the cover to read. It stays in <b>Your books</b>.<small>Open Play Books on your phone with the same Google account and your place is saved there too.</small></div></div>
+</div>
+
+<div class="alt"><h3>Rather read offline? Use Thorium Reader</h3>
+ <ol><li>Open the <b>Microsoft Store</b> app, search <b>Thorium Reader</b> and click <b>Get</b>. It's free.</li>
+  <li>Open Thorium, click <b>Import a book</b> (or drag the file in), and pick <b>How-Bad-Do-You-Want-It-Vol1.epub</b> from Downloads.</li>
+  <li>Double-click the cover. It reads without internet.</li></ol>
+ <small>Windows doesn't open EPUB books on its own, so double-clicking the file won't work until one of these is set up.</small></div>
+
+<div class="note"><b>On a Mac?</b> Double-click the file and it opens in Apple Books. <b>Lost the file?</b> Download it again any time at <b>trueyxl.github.io/hbdywi-ebook</b>.</div>
+</section>
+</body></html>
