@@ -1,10 +1,10 @@
 // API client. On Cloudflare Pages it talks to /api/*. On GitHub Pages (or ?demo=1)
 // it runs a self-contained DEMO that simulates the whole funnel in localStorage,
 // so the client can click through every pathway before accounts are connected.
-import { activationDates, visitSlots } from './time.js?v=202612291104';
-import { store, vid, applyTheme, THEMES, $$ } from './common.js?v=202612291104';
-import { loadContent, applyLook } from './content.js?v=202612291104';
-import { ZOOM } from './shop.js?v=202612291104';
+import { activationDates, visitSlots } from './time.js?v=202612291116';
+import { store, vid, applyTheme, THEMES, $$ } from './common.js?v=202612291116';
+import { loadContent, applyLook } from './content.js?v=202612291116';
+import { ZOOM } from './shop.js?v=202612291116';
 
 export const DEMO = /github\.io$/.test(location.hostname) || location.protocol === 'file:' || new URLSearchParams(location.search).has('demo');
 // imanigreen.com has no /api backend: the few things the pages need (dates, cohort info) are
@@ -64,7 +64,7 @@ export async function loadSite() {
   try { cfg = await api('config'); } catch { return null; }
   if (DEMO) { if (cfg?.site?.theme) applyTheme(cfg.site.theme); } else loadContent().then((c) => { applyLook(c); applyLinks(c); });
   if (cfg?.site?.brand) $$('[data-bind="brand"]').forEach((el) => (el.textContent = cfg.site.brand));
-  import('./ambient.js?v=202612291104').then((m) => m.startAmbient({ density: .6 })).catch(() => {});
+  import('./ambient.js?v=202612291116').then((m) => m.startAmbient({ density: .6 })).catch(() => {});
   return cfg;
 }
 
@@ -101,7 +101,7 @@ async function live(path, method, body = {}) {
   const p = path.split('?')[0];
   if (p === 'config' || p === 'cohort/status') return demo(path, method, body, true);
   if (p === 'interest' || p === 'cohort/waitlist') {
-    const { mail } = await import('./shop.js?v=202612291104');
+    const { mail } = await import('./shop.js?v=202612291116');
     const name = [body.first_name, body.last_name].filter(Boolean).join(' ').trim();
     await mail('lead', { name, email: String(body.email || '').trim(), consent: !!(body.opt_in ?? true), source: p === 'interest' ? 'Amazon buyer follow-up' : 'Cohort waitlist' });
     return { ok: true };

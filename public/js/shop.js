@@ -4,7 +4,7 @@
 //   cohort  -> https://imanigreen.com/cohort-success
 //   others  -> https://imanigreen.com/thanks?p=<key>   (ebook | audio | companion | bundle)
 // Those pages mark the purchase on this device and carry on with what the buyer was doing.
-import { store } from './common.js?v=202612291104';
+import { store } from './common.js?v=202612291116';
 
 export const PRODUCTS = {
   cohort:    { name: 'HBDYWI Cohort', price: '$72', url: 'https://buy.stripe.com/fZu14ne1F0Fl64mbvGgMw00' },
@@ -18,7 +18,7 @@ export const PRODUCTS = {
 export const DIGITAL = ['ebook', 'audio', 'companion', 'bundle'];
 
 export const ZOOM = {
-  activation: 'https://us06web.zoom.us/j/7994738508?pwd=0QmFPT2dEtwwHV3boed8MOmxzwFaa3.1&omn=86508364980',
+  activation: 'https://us06web.zoom.us/j/86508364980?pwd=bt44afwsgnB1RtpKGMs5ibbHGHjJS7.1',
   'winter-1': 'https://us06web.zoom.us/j/88134707804?pwd=rcWN8yX7YyxpFPva9X3Y2gdhhRSR8x.1',
   'winter-2': 'https://us06web.zoom.us/j/86477860981?pwd=W4vgHsUGFwJF00jQfz85gN5B6KBscv.1',
 };
