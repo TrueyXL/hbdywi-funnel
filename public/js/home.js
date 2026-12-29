@@ -1,8 +1,9 @@
-import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, money, esc, formData, busy, say, store, header, applyTheme, BLOOM_SVG } from './common.js?v=202612091816';
-import { api, track, amazonHref, demoBar, DEMO } from './api.js?v=202612091816';
-import { checkout, setIntent, ZOOM, mail, MAIL_API, INBOX } from './shop.js?v=202612091816';
-import { runGate, recommend, firePhrase, WAITING, BLOCKERS } from './gate.js?v=202612091816';
-import { initMotion, playHero } from './motion.js?v=202612091816';
+import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, money, esc, formData, busy, say, store, header, applyTheme, BLOOM_SVG } from './common.js?v=202612291100';
+import { api, track, amazonHref, applyLinks, demoBar, DEMO } from './api.js?v=202612291100';
+import { loadContent, cached, applyLook, applyPage, EDITING } from './content.js?v=202612291100';
+import { checkout, setIntent, ZOOM, mail, MAIL_API, INBOX } from './shop.js?v=202612291100';
+import { runGate, recommend, firePhrase, WAITING, BLOCKERS } from './gate.js?v=202612291100';
+import { initMotion, playHero } from './motion.js?v=202612291100';
 
 demoBar();
 header();
@@ -15,10 +16,30 @@ let cfg = null;
 
 function bind(key, value) { if (value) $$(`[data-bind="${key}"]`).forEach((el) => (el.textContent = value)); }
 
+// Imani's published changes (owner page). The copy from the last visit goes on first, so nothing flickers.
+const DEFAULTS = {};
+function showContent(c) {
+  applyLook(c); applyLinks(c); applyPage(c);
+  $$('[data-amazon]').forEach((a) => (a.href = amazonHref(a.dataset.amazon, a.dataset.src)));
+}
+function showLists(c) {
+  DEFAULTS.sessions ||= cfg.activation.sessions;
+  cfg.activation.sessions = Array.isArray(c.dates)
+    ? c.dates.filter((t) => new Date(t).getTime() + 45 * 6e4 > Date.now()).map((t) => ({ id: 'act-' + t, starts_at: t, duration_min: 45, full: false, seats_left: null }))
+    : DEFAULTS.sessions;
+  if ($('#act-dates')) renderActivation(cfg.activation);
+  renderTestimonials((c.testimonials || []).filter((t) => t.quote && !t.hidden));
+}
+function renderTestimonials(ts) {
+  $('#testimonials').innerHTML = ts.map((t) => `<figure class="card quote-card reveal in"><blockquote class="quote">“${esc(t.quote)}”</blockquote><figcaption class="small muted">${esc(t.name || '')}</figcaption></figure>`).join('');
+  $('#testimonials-wrap').classList.toggle('hidden', !ts.length);
+}
+if (!DEMO || EDITING) try { showContent(cached()); } catch {}
+
 async function load() {
   try { cfg = await api('config'); } catch (e) { $('#act-dates').innerHTML = `<p class="msg err">Couldn't load dates. Please refresh.</p>`; return; }
   const { site, book, activation, cohort, visit } = cfg;
-  if (site.theme) applyTheme(site.theme);
+  if (DEMO && site.theme) applyTheme(site.theme);
   bind('brand', site.brand); bind('author', site.author); bind('updates_list_name', site.updates_list_name);
   bind('threshold', visit.threshold);
   if (book) {
@@ -32,13 +53,15 @@ async function load() {
     $$('#buy-buttons [data-amazon]').forEach((a) => { if (fm.length && !fm.includes(a.dataset.amazon)) a.remove(); });
   }
   renderAuthor(site); renderExcerpt(site.excerpt);
-  const ts = (site.testimonials || []).filter((t) => t.quote);
-  if (ts.length) {
-    $('#testimonials').innerHTML = ts.map((t) => `<figure class="card quote-card reveal in"><blockquote class="quote">“${esc(t.quote)}”</blockquote><figcaption class="small muted">${esc(t.name || '')}</figcaption></figure>`).join('');
-    $('#testimonials-wrap').classList.remove('hidden');
-  }
-  renderActivation(activation);
+  renderTestimonials((site.testimonials || []).filter((t) => t.quote));
   renderCohorts(cohort);
+  if (DEMO && !EDITING) return renderActivation(activation);
+  const c = await loadContent();
+  showLists(c); showContent(c);
+  if (EDITING) { // the owner page sends each draft here
+    addEventListener('hb:draft', (e) => { showLists(e.detail); showContent(e.detail); });
+    document.documentElement.dataset.ready = '1'; parent.dispatchEvent(new parent.CustomEvent('hb:ready'));
+  }
 }
 
 // paragraphs from plain text (blank line = new paragraph), escaped

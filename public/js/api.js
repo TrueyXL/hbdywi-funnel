@@ -1,8 +1,10 @@
 // API client. On Cloudflare Pages it talks to /api/*. On GitHub Pages (or ?demo=1)
 // it runs a self-contained DEMO that simulates the whole funnel in localStorage,
 // so the client can click through every pathway before accounts are connected.
-import { activationDates, visitSlots } from './time.js?v=202612091816';
-import { store, vid, applyTheme, THEMES, $$ } from './common.js?v=202612091816';
+import { activationDates, visitSlots } from './time.js?v=202612291100';
+import { store, vid, applyTheme, THEMES, $$ } from './common.js?v=202612291100';
+import { loadContent, applyLook } from './content.js?v=202612291100';
+import { ZOOM } from './shop.js?v=202612291100';
 
 export const DEMO = /github\.io$/.test(location.hostname) || location.protocol === 'file:' || new URLSearchParams(location.search).has('demo');
 // imanigreen.com has no /api backend: the few things the pages need (dates, cohort info) are
@@ -26,8 +28,18 @@ export function track(type, meta = {}) {
   try { navigator.sendBeacon?.('api/track', new Blob([payload], { type: 'application/json' })) || fetch('api/track', { method: 'POST', body: payload, keepalive: true, headers: { 'content-type': 'application/json' } }); } catch {}
 }
 
+export const AMAZON_URL = 'https://www.amazon.com/dp/B0HSSKL9TJ';
+/** Built-in Activation dates, used until Imani sets her own on the owner page. */
+export const ACTIVATION_DATES = ['2026-12-17T02:00:00Z', '2026-12-31T02:00:00Z', '2027-01-14T02:00:00Z', '2027-01-28T02:00:00Z'];
+let amazonLink = AMAZON_URL; // Volume One on Amazon (all formats are on this page)
+/** Links Imani changed on her owner page. */
+export function applyLinks(c) {
+  if (/^https:\/\//.test(c.links?.amazon || '')) amazonLink = c.links.amazon;
+  if (/^https:\/\//.test(c.links?.zoom || '')) ZOOM.activation = c.links.zoom;
+}
+
 export function amazonHref(format = 'paperback', src = 'site') {
-  if (DEMO || STATIC) return 'https://www.amazon.com/dp/B0HSSKL9TJ'; // Volume One on Amazon (all formats are on this page)
+  if (DEMO || STATIC) return amazonLink;
   const v = vid();
   return `go/amazon?f=${encodeURIComponent(format)}&src=${encodeURIComponent(src)}&vid=${encodeURIComponent(v)}`;
 }
@@ -50,9 +62,9 @@ export function demoBar() {
 export async function loadSite() {
   let cfg = null;
   try { cfg = await api('config'); } catch { return null; }
-  if (cfg?.site?.theme) applyTheme(cfg.site.theme);
+  if (DEMO) { if (cfg?.site?.theme) applyTheme(cfg.site.theme); } else loadContent().then((c) => { applyLook(c); applyLinks(c); });
   if (cfg?.site?.brand) $$('[data-bind="brand"]').forEach((el) => (el.textContent = cfg.site.brand));
-  import('./ambient.js?v=202612091816').then((m) => m.startAmbient({ density: .6 })).catch(() => {});
+  import('./ambient.js?v=202612291100').then((m) => m.startAmbient({ density: .6 })).catch(() => {});
   return cfg;
 }
 
@@ -89,7 +101,7 @@ async function live(path, method, body = {}) {
   const p = path.split('?')[0];
   if (p === 'config' || p === 'cohort/status') return demo(path, method, body, true);
   if (p === 'interest' || p === 'cohort/waitlist') {
-    const { mail } = await import('./shop.js?v=202612091816');
+    const { mail } = await import('./shop.js?v=202612291100');
     const name = [body.first_name, body.last_name].filter(Boolean).join(' ').trim();
     await mail('lead', { name, email: String(body.email || '').trim(), consent: !!(body.opt_in ?? true), source: p === 'interest' ? 'Amazon buyer follow-up' : 'Cohort waitlist' });
     return { ok: true };
@@ -107,7 +119,7 @@ async function demo(path, method, body = {}, fast = false) {
   const now = new Date();
 
   if (p === 'config') {
-    const sessions = ['2026-12-17T02:00:00Z', '2026-12-31T02:00:00Z', '2027-01-14T02:00:00Z', '2027-01-28T02:00:00Z']
+    const sessions = ACTIVATION_DATES
       .filter((t) => new Date(t).getTime() + 45 * 60000 > now.getTime())
       .map((t) => ({ id: 'act-' + t.slice(0, 10), starts_at: t, duration_min: 45, full: false, seats_left: null }));
     // next Monday 6 PM Pacific (≈ 02:00 UTC Tuesday) at least N weeks out

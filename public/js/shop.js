@@ -4,7 +4,7 @@
 //   cohort  -> https://imanigreen.com/cohort-success
 //   others  -> https://imanigreen.com/thanks?p=<key>   (ebook | audio | companion | bundle)
 // Those pages mark the purchase on this device and carry on with what the buyer was doing.
-import { store } from './common.js?v=202612091816';
+import { store } from './common.js?v=202612291100';
 
 export const PRODUCTS = {
   cohort:    { name: 'HBDYWI Cohort', price: '$72', url: 'https://buy.stripe.com/fZu14ne1F0Fl64mbvGgMw00' },
@@ -39,7 +39,7 @@ export const setIntent = (v) => store.set(INTENT, v);
 export const ACCESS = {
   ebook: { label: 'Download your Digital Book', url: 'https://trueyxl.github.io/hbdywi-ebook/', hint: 'EPUB for Apple Books, Google Play Books and most reading apps.',
            guide: { label: 'How to add it to Apple Books or Google Play Books', png: 'files/add-ebook-to-your-phone.png', pdf: 'files/add-ebook-to-your-phone.pdf' } },
-  companion: { label: 'Open your Digital Companion', url: 'https://companion.imanigreen.com/?code=HBD-WB9E-945A', hint: 'Your 24-day workbook. Add it to your home screen to use it like an app.' },
+  companion: { label: 'Open your Digital Companion', url: 'https://companion.imanigreen.com/', hint: 'Your 24-day workbook. Add it to your home screen to use it like an app.' },
   audio: { label: null, hint: 'Still being recorded: it’s included in your order and will be emailed to you as soon as it’s ready. Thank you for your patience!' },
 };
 const UNLOCKS = { ebook: ['ebook'], audio: ['audio'], companion: ['companion'], bundle: ['ebook', 'audio', 'companion'], cohort: ['companion'] };
