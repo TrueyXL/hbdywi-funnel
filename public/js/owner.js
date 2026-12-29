@@ -1,8 +1,8 @@
 // imanigreen.com/owner: login, dashboard, in-person orders, requests. The website editor is owner-edit.js.
 /* global qrcode, google */
-import { PRODUCTS } from './shop.js?v=202612291116';
-import { call, session, GOOGLE_CLIENT_ID, esc, $, $$, toast, working, shrink } from './owner-api.js?v=202612291116';
-import { editView, leaveEditor } from './owner-edit.js?v=202612291116';
+import { PRODUCTS } from './shop.js?v=202612291154';
+import { call, session, GOOGLE_CLIENT_ID, esc, $, $$, toast, working, shrink } from './owner-api.js?v=202612291154';
+import { editView, leaveEditor } from './owner-edit.js?v=202612291154';
 
 const app = $('#app'), TABS = { home: 'Home', order: 'Send order', edit: 'Edit website', ask: 'Ask Truey' };
 const SHARE = 'https://imanigreen.com/?skip=1#activation';

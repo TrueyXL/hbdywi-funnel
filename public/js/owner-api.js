@@ -1,7 +1,7 @@
 // Talks to the mail script (Owner.gs). Every action except logging in needs the session.
-import { MAIL_API } from './shop.js?v=202612291116';
+import { MAIL_API } from './shop.js?v=202612291154';
 /** From Google Cloud > Clients. Not a secret. Empty = the Google button is hidden. */
-export const GOOGLE_CLIENT_ID = '';
+export const GOOGLE_CLIENT_ID = '529470910318-t7d0k6iovfqb3j28gqogtmj36b5d3mae.apps.googleusercontent.com';
 const KEY = 'hb_owner';
 export const session = { get() { try { return localStorage.getItem(KEY) || ''; } catch { return ''; } }, set(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch {} } };
 export async function call(action, data = {}) {
