@@ -86,6 +86,8 @@ export function applyTheme(theme, { cache = true } = {}) {
 :root[data-theme="dark"]{${dark}}`;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.deep);
   document.documentElement.dataset.season = theme.preset || 'brand';
+  // Imani's own colours are chosen for a light page, so phones in dark mode show them as picked
+  if (theme.preset === 'custom') document.documentElement.dataset.theme = 'light'; else delete document.documentElement.dataset.theme;
   if (cache) store.set('hb_theme', theme);
 }
 applyTheme(store.get('hb_theme'), { cache: false });

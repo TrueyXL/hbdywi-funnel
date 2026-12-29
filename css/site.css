@@ -657,3 +657,40 @@ html.pw-lock { overflow: hidden; }
 .pw-resend { margin-top: 6px; text-align: center; }
 .pw-resend summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; display: inline-block; }
 .pw-resend form { margin-top: 10px; text-align: left; }
+
+/* ====================================================================== */
+/* OWNER PAGE (2026-12-29): things Imani can switch on from /owner        */
+/* ====================================================================== */
+#main > section.off { display: none; }
+.ann { display: block; padding: 11px 20px; text-align: center; background: var(--gold); color: var(--cta-ink); font-weight: 600; font-size: .95rem; line-height: 1.35; text-decoration: none; }
+a.ann:hover { text-decoration: underline; }
+.custom-order #paths { padding-top: 72px !important; }
+@media (min-width: 900px) { .custom-order #paths { padding-top: 128px !important; } }
+
+/* ready-made layouts */
+@media (min-width: 940px) { [data-look="flip"] .hero-grid { grid-template-columns: .9fr 1.1fr; } [data-look="flip"] .hero-grid > .book3d { order: -1; } }
+[data-look="center"] .hero-grid { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+[data-look="center"] .hero-grid .actions, [data-look="center"] .hero-grid .meta, [data-look="center"] .vol-line span { justify-content: center; }
+[data-look="center"] .hero-grid .lede { margin-left: auto; margin-right: auto; }
+[data-look="center"] .hero-grid > .book3d .cover { width: min(56vw, 280px); }
+@media (min-width: 900px) { #book[data-look="flip"] .split { grid-template-columns: 1.05fr .95fr; } #book[data-look="flip"] .book3d { order: 2; } }
+#book[data-look="center"] .split { grid-template-columns: 1fr !important; max-width: 720px; margin-inline: auto; justify-items: center; }
+#book[data-look="center"] .book-sticky { position: static; }
+@media (min-width: 860px) { #author[data-look="flip"] .author-grid { grid-template-columns: 1fr minmax(260px, 420px); } #author[data-look="flip"] .author-photo { order: 2; } }
+#author[data-look="center"] .author-grid { grid-template-columns: 1fr; max-width: 720px; margin-inline: auto; text-align: center; }
+#author[data-look="center"] .author-photo { max-width: 300px; }
+#testimonials-wrap[data-look="grid"] .quotes { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); overflow: visible; }
+#testimonials-wrap[data-look="stack"] .quotes { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: 1fr; max-width: 680px; margin-inline: auto; overflow: visible; }
+
+/* her own colours: replace the burgundy and gold that are written into the design above */
+[data-season="custom"] { --muted: color-mix(in srgb, var(--ink) 72%, var(--paper)); --forest-2: var(--forest); }
+[data-season="custom"] .top { background: linear-gradient(90deg, var(--hero-a), var(--forest)); }
+[data-season="custom"] .btn.gold, [data-season="custom"] .top .btn, [data-season="custom"] .g-btn { background: var(--gold); box-shadow: none; }
+[data-season="custom"] .hero.hero-dark { background: linear-gradient(160deg, var(--hero-a), var(--hero-b)); }
+[data-season="custom"] .hero-dark :is(.eyebrow, .tag), [data-season="custom"] :is(.brand-sub, footer.foot a) { color: var(--gold); }
+[data-season="custom"] .hero-dark :is(.lede, .meta, .scroll-cue, .hello), [data-season="custom"] :is(.band p, .closing p, footer.foot, .top nav a) { color: #fff; }
+[data-season="custom"] .hero-dark .book3d .halo { background: radial-gradient(circle, color-mix(in srgb, var(--gold) 45%, transparent), transparent 68%); }
+[data-season="custom"] .band::before { background: linear-gradient(90deg, var(--hero-a), color-mix(in srgb, var(--forest) 80%, transparent) 55%, color-mix(in srgb, var(--forest) 35%, transparent)); }
+[data-season="custom"] .closing { background: linear-gradient(180deg, var(--forest), var(--hero-a)); }
+[data-season="custom"] .hero-dark .brush { color: var(--cta-ink); }
+:is([data-look="flip"], [data-look="center"]) > .scroll-cue { display: none; }
