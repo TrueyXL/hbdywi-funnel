@@ -1,8 +1,8 @@
 // What Imani published from her owner page (imanigreen.com/owner): words, photos, colours, layout, dates.
 // It lives in its own small repo as one JSON file. If it can't be read, the page keeps its built-in text.
 // Words are only ever added as plain text, never as HTML.
-import { $, $$, store, applyTheme } from './common.js?v=202612291100';
-import { derive } from './colors.js?v=202612291100';
+import { $, $$, store, applyTheme } from './common.js?v=202612291104';
+import { derive } from './colors.js?v=202612291104';
 
 export const CONTENT_URL = 'https://trueyxl.github.io/imani-site-content/';
 const q = new URLSearchParams(location.search);

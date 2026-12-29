@@ -1,10 +1,10 @@
 // The website editor on /owner. The real home page opens in a frame; she taps words or photos and sees every
 // change there before publishing. Nothing goes live until Publish. Drafts are kept on this device.
-import { THEMES } from './common.js?v=202612291100';
-import { ACTIVATION_DATES, AMAZON_URL } from './api.js?v=202612291100';
-import { ZOOM } from './shop.js?v=202612291100';
-import { colorProblem } from './colors.js?v=202612291100';
-import { call, esc, $, $$, toast, working, shrink } from './owner-api.js?v=202612291100';
+import { THEMES } from './common.js?v=202612291104';
+import { ACTIVATION_DATES, AMAZON_URL } from './api.js?v=202612291104';
+import { ZOOM } from './shop.js?v=202612291104';
+import { colorProblem } from './colors.js?v=202612291104';
+import { call, esc, $, $$, toast, working, shrink } from './owner-api.js?v=202612291104';
 
 const DRAFT = 'hb_owner_draft', TOOLS = { words: 'Words & photos', colors: 'Colors', layout: 'Layout', dates: 'Dates & links', quotes: 'Testimonials', bar: 'Announcement', history: 'History' };
 const NAMES = { 'you-or-statement': 'Quote from the book', paths: 'Choose your next step', activation: 'Free Activation', book: 'The book and checkout', cohort: 'Guided Cohort', groups: 'Accountability Circles', band: 'Photo banner', excerpt: 'Read the first pages', author: 'About you', 'testimonials-wrap': 'Testimonials' };

@@ -1,7 +1,7 @@
 // Shared by cohort-success.html and thanks.html: the buyer is back from Stripe.
-import { $, esc, fmt } from './common.js?v=202612291100';
-import { amazonHref, api, track } from './api.js?v=202612291100';
-import { PRODUCTS, ZOOM, markPaid, paid, intent, setIntent, checkout, accessHtml, returnToOpener, orderMailBox, wireOrderMail, emailOrder } from './shop.js?v=202612291100';
+import { $, esc, fmt } from './common.js?v=202612291104';
+import { amazonHref, api, track } from './api.js?v=202612291104';
+import { PRODUCTS, ZOOM, markPaid, paid, intent, setIntent, checkout, accessHtml, returnToOpener, orderMailBox, wireOrderMail, emailOrder } from './shop.js?v=202612291104';
 
 export async function handleReturn(key) {
   // Paid in the small Stripe window: tell the site tab, then close this window.

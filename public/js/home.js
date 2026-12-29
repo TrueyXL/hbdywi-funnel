@@ -1,9 +1,9 @@
-import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, money, esc, formData, busy, say, store, header, applyTheme, BLOOM_SVG } from './common.js?v=202612291100';
-import { api, track, amazonHref, applyLinks, demoBar, DEMO } from './api.js?v=202612291100';
-import { loadContent, cached, applyLook, applyPage, EDITING } from './content.js?v=202612291100';
-import { checkout, setIntent, ZOOM, mail, MAIL_API, INBOX } from './shop.js?v=202612291100';
-import { runGate, recommend, firePhrase, WAITING, BLOCKERS } from './gate.js?v=202612291100';
-import { initMotion, playHero } from './motion.js?v=202612291100';
+import { $, $$, fmt, fmtDate, fmtTime, tzName, viewerTz, money, esc, formData, busy, say, store, header, applyTheme, BLOOM_SVG } from './common.js?v=202612291104';
+import { api, track, amazonHref, applyLinks, demoBar, DEMO } from './api.js?v=202612291104';
+import { loadContent, cached, applyLook, applyPage, EDITING } from './content.js?v=202612291104';
+import { checkout, setIntent, ZOOM, mail, MAIL_API, INBOX } from './shop.js?v=202612291104';
+import { runGate, recommend, firePhrase, WAITING, BLOCKERS } from './gate.js?v=202612291104';
+import { initMotion, playHero } from './motion.js?v=202612291104';
 
 demoBar();
 header();
@@ -103,7 +103,7 @@ $('#act-form').addEventListener('submit', async (e) => {
     f.innerHTML = `<div class="center stack" role="status"><div style="font-size:2.4rem">🌸</div><h3>${r.already_registered ? "You're already registered!" : "You're in!"}</h3>
       <p class="muted">${esc(fmt(s.starts_at, tz, { weekday: 'long', month: 'long', timeZoneName: 'short' }))}</p>
       <div class="zoom-box"><b>Your Zoom link</b><a class="btn gold" href="${esc(ZOOM.activation)}" target="_blank" rel="noopener">Join the Activation on Zoom</a>
-        <span class="small muted">Save this link and open it at the session time.</span></div>
+        <span class="small muted">We are emailing you this link too. Check Promotions or Spam if you don't see it.</span></div>
       <p><a href="#book">While you wait: get Volume One →</a></p></div>`;
   } catch (err) { say(msg, err.message); busy(btn, false); }
 });
@@ -114,6 +114,7 @@ async function notifyImani(d, s) {
   const when = (zone) => fmt(s.starts_at, zone, { weekday: 'long', month: 'long', timeZoneName: 'short' });
   const name = [d.first_name, d.last_name].filter(Boolean).map((x) => x.trim()).join(' ');
   if (MAIL_API) { await mail('lead', { name, email: d.email.trim(), consent: !!d.opt_in, source: 'Free Activation signup',
+    session: s.starts_at, tz, // the mail script emails the Zoom link and reminders
     fields: { Session: when('America/Los_Angeles'), 'Their local time': `${when(tz)} (${tz})` } }); return; }
   await sendToImani(`New Activation signup: ${name}`, {
     Name: name, Email: d.email.trim(), Session: when('America/Los_Angeles'), 'Their local time': `${when(tz)} (${tz})`,
